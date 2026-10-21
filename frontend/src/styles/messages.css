@@ -1,0 +1,72 @@
+.collection-filters {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 13px
+}
+
+.messages-list {
+    display: grid;
+    gap: 9px
+}
+
+.message-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    border: 1px solid #e8ebe5;
+    background: #fff;
+    border-radius: 11px;
+    padding: 14px
+}
+
+.message-unread {
+    background: #fcfdf9;
+    border-color: #dce8ce
+}
+
+.message-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #eef4e7;
+    color: #6a855b;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0
+}
+
+.message-card>div {
+    flex: 1
+}
+
+.message-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.message-title-row h3 {
+    font: 700 11px Manrope;
+    color: #465648;
+    margin: 0
+}
+
+.message-card p {
+    font-size: 9px;
+    color: #7f8b80;
+    margin: 6px 0
+}
+
+.message-card small {
+    font-size: 8px;
+    color: #a1a99f
+}
+
+.unread-pill {
+    font-size: 7px;
+    background: #e8f0dc;
+    color: #628152;
+    border-radius: 10px;
+    padding: 3px 6px
+}
+

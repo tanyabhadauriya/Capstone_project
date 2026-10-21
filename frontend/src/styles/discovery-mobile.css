@@ -1,0 +1,142 @@
+@media(max-width:660px) {
+
+    .section-heading p {
+        font-size: 10px
+    }
+
+    .section-eyebrow {
+        font-size: 8px
+    }
+
+    .nearby-tag {
+        font-size: 0;
+        padding: 8px
+    }
+
+    .nearby-tag svg {
+        width: 15px
+    }
+
+    .discovery-tools {
+        align-items: stretch;
+        flex-direction: column;
+        margin: 18px 0 14px;
+        gap: 10px
+    }
+
+    .category-row {
+        flex-wrap: nowrap;
+        overflow: auto;
+        padding: 1px 0 4px;
+        margin-right: -18px
+    }
+
+    .category-chip {
+        flex-shrink: 0;
+        font-size: 9px;
+        padding: 8px 11px
+    }
+
+    .search-box {
+        width: 100%;
+        height: 39px
+    }
+}
+@media(max-width:660px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+        gap: 11px
+    }
+
+    .food-card {
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        min-height: 135px
+    }
+
+    .food-image-wrap {
+        height: auto;
+        min-height: 135px
+    }
+
+    .food-image {
+        position: absolute;
+        inset: 0
+    }
+
+    .food-category {
+        top: 8px;
+        left: 8px;
+        font-size: 7px;
+        padding: 5px 6px;
+        max-width: 95px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .fresh-tag {
+        right: 6px;
+        bottom: 7px;
+        font-size: 7px;
+        padding: 5px 6px
+    }
+
+    .food-card-content {
+        padding: 13px 10px 9px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+
+    .card-title-row h3 {
+        font-size: 12px
+    }
+}
+@media(max-width:660px) {
+
+    .card-arrow {
+        width: 22px;
+        height: 22px;
+        margin-left: 3px
+    }
+
+    .food-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px
+    }
+
+    .food-meta span {
+        font-size: 8px
+    }
+
+    .food-card-bottom {
+        margin-top: auto;
+        padding-top: 7px
+    }
+
+    .provider-name {
+        font-size: 8px;
+        gap: 4px
+    }
+
+    .provider-avatar {
+        width: 18px;
+        height: 18px;
+        font-size: 7px
+    }
+
+    .quantity-pill {
+        font-size: 8px;
+        padding: 4px 6px
+    }
+
+    .footer {
+        padding: 18px;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+}

@@ -1,0 +1,67 @@
+@media(max-width:660px) {
+
+    .request-actions {
+        align-self: flex-end
+    }
+
+    .modal-backdrop {
+        padding: 10px
+    }
+
+    .modal-card {
+        padding: 26px 20px;
+        border-radius: 14px
+    }
+
+    .listing-modal {
+        padding: 0
+    }
+
+    .details-photo {
+        height: 185px
+    }
+
+    .details-body {
+        padding: 18px
+    }
+
+    .details-body h2 {
+        font-size: 22px
+    }
+
+    .details-meta {
+        gap: 8px
+    }
+}
+@media(max-width:660px) {
+
+    .details-meta span {
+        font-size: 8px
+    }
+
+    .form-row {
+        gap: 8px
+    }
+
+    .field-label {
+        font-size: 9px
+    }
+
+    .field-label input,
+    .field-label select,
+    .field-label textarea {
+        font-size: 10px;
+        padding: 10px
+    }
+
+    .listing-form h2,
+    .auth-form h2 {
+        font-size: 23px
+    }
+
+    .toast {
+        bottom: 14px;
+        max-width: calc(100vw - 30px);
+        white-space: nowrap
+    }
+}

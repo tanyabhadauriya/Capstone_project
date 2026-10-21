@@ -1,0 +1,40 @@
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #263b33;
+    background: #f8f9f5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --green: #456b52;
+    --dark: #263b33;
+    --muted: #7e8980;
+    --line: #e8ebe4;
+    --cream: #f8f9f5;
+    --lime: #e8f2c9
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-width: 320px
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait
+}
+

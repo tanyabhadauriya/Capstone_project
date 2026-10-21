@@ -1,0 +1,173 @@
+.modal-backdrop {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: #1e2d2480;
+    backdrop-filter: blur(3px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    overflow: auto;
+    animation: fade-in .15s
+}
+
+.modal-card {
+    width: min(100%, 440px);
+    max-height: min(92vh, 900px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 17px;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 25px 90px #1c302b55;
+    animation: modal-in .18s ease
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: #f2f4ef;
+    color: #7d887e;
+    z-index: 2
+}
+
+.modal-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #859178;
+    letter-spacing: .7px;
+    font-size: 8px;
+    font-weight: 700
+}
+
+.modal-eyebrow .brand-mark {
+    height: 25px;
+    width: 25px;
+    border-radius: 8px
+}
+
+.auth-form h2,
+.listing-form h2,
+.details-body h2 {
+    font: 800 26px Manrope;
+    color: #304337;
+    letter-spacing: -1px;
+    margin: 17px 0 4px
+}
+
+.form-intro {
+    color: #8a9489;
+    font-size: 11px;
+    margin: 0 0 21px
+}
+
+.field-label {
+    display: block;
+    color: #59675c;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 13px 0
+}
+
+.field-label input,
+.field-label select,
+.field-label textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    border: 1px solid #e2e7df;
+    border-radius: 8px;
+    padding: 11px 12px;
+    color: #394a3e;
+    background: #fff;
+    font-size: 11px;
+    outline: none;
+    transition: .15s
+}
+
+.field-label textarea {
+    resize: vertical
+}
+
+.field-label input:focus,
+.field-label select:focus,
+.field-label textarea:focus {
+    border-color: #90a77d;
+    box-shadow: 0 0 0 3px #eef3e8
+}
+
+.field-label input::placeholder,
+.field-label textarea::placeholder {
+    color: #b0b7af
+}
+
+.optional {
+    font-size: 9px;
+    color: #a1a9a0;
+    font-weight: 400
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 7px
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 8px;
+    border: 1px solid #e5e9e2;
+    border-radius: 8px;
+    background: #fff;
+    color: #758177;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.role-option.active {
+    border-color: #a8ba96;
+    background: #f1f5e9;
+    color: #54734b
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 7px
+}
+
+.form-switch {
+    text-align: center;
+    color: #8a9489;
+    font-size: 10px;
+    margin: 17px 0 0
+}
+
+.form-switch button {
+    border: 0;
+    background: transparent;
+    color: #52754a;
+    font-size: 10px;
+    font-weight: 700
+}
+
+.form-error {
+    background: #fff1ed;
+    color: #a65849;
+    border-radius: 7px;
+    padding: 9px 10px;
+    font-size: 10px;
+    margin: 10px 0
+}
+

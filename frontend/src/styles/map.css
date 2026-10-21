@@ -1,0 +1,139 @@
+.map-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, .75fr) minmax(0, 1.55fr);
+    gap: 14px;
+    min-height: 460px
+}
+
+.map-list-panel,
+.map-view-panel {
+    border: 1px solid #e7ebe4;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden
+}
+
+.map-list-panel {
+    padding: 14px;
+    max-height: 590px;
+    overflow: auto
+}
+
+.map-result-count {
+    background: #eef3e7;
+    color: #658158;
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 9px
+}
+
+.map-listing {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 6px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #eff1ed;
+    background: #fff
+}
+
+.map-listing-active {
+    background: #f4f7ef
+}
+
+.map-pin {
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+    background: #edf3e6;
+    color: #638455;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0
+}
+
+.map-listing strong,
+.map-listing small {
+    display: block
+}
+
+.map-listing strong {
+    font-size: 9px;
+    color: #4b5c4d;
+    margin: 1px 0 4px
+}
+
+.map-listing small {
+    font-size: 8px;
+    color: #8b958b;
+    line-height: 1.5
+}
+
+.map-frame {
+    height: 405px;
+    position: relative;
+    background: #e8ede3
+}
+
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+.map-overlay-label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff;
+    padding: 7px 9px;
+    border-radius: 7px;
+    color: #536b4c;
+    font-size: 8px;
+    box-shadow: 0 3px 10px #263b3316
+}
+
+.map-selected-summary {
+    padding: 14px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.map-selected-summary h3 {
+    font: 700 13px Manrope;
+    color: #435445;
+    margin: 5px 0
+}
+
+.map-selected-summary p {
+    font-size: 9px;
+    color: #89948b;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px
+}
+
+.map-selected-summary .button {
+    font-size: 9px;
+    padding: 9px 11px
+}
+
+.map-empty {
+    font-size: 9px;
+    text-align: center;
+    color: #9aa298;
+    padding: 18px 7px
+}
+
+.map-empty-state {
+    margin: 15px
+}
+

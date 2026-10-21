@@ -1,0 +1,71 @@
+.impact-strip {
+    background: #f0f3e8;
+    border-top: 1px solid #e7ebdd;
+    border-bottom: 1px solid #e7ebdd;
+    min-height: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 15px 5vw
+}
+
+.impact-intro {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-right: 49px;
+    color: #758071;
+    font-size: 11px;
+    line-height: 1.45
+}
+
+.impact-intro strong {
+    color: #34493a;
+    font-size: 13px
+}
+
+.impact-leaf {
+    height: 37px;
+    width: 37px;
+    border-radius: 12px;
+    background: #e2ebd0;
+    display: grid;
+    place-items: center;
+    color: #58794d
+}
+
+.impact-stat {
+    border-left: 1px solid #dde4d2;
+    padding: 0 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 160px
+}
+
+.impact-stat strong {
+    font: 800 21px Manrope;
+    color: #3c5942;
+    letter-spacing: -.7px
+}
+
+.impact-stat span {
+    font-size: 10px;
+    color: #818c7d
+}
+
+.impact-footnote {
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #87917d;
+    font-size: 9px;
+    white-space: nowrap
+}
+
+.impact-footnote svg {
+    color: #ab745d
+}
+

@@ -1,0 +1,58 @@
+@media(max-width:900px) {
+    .topbar {
+        gap: 30px;
+        padding: 0 4vw
+    }
+
+    .main-nav {
+        gap: 19px
+    }
+
+    .hero {
+        padding-left: 5vw;
+        padding-right: 5vw
+    }
+
+    .hero-visual {
+        height: 300px
+    }
+
+    .impact-strip {
+        padding: 15px 2vw
+    }
+
+    .impact-stat {
+        padding: 0 25px;
+        min-width: 130px
+    }
+
+    .impact-intro {
+        padding-right: 25px
+    }
+
+    .impact-footnote {
+        display: none
+    }
+
+    .content-section {
+        padding-left: 5vw;
+        padding-right: 5vw
+    }
+
+    .food-grid {
+        gap: 12px
+    }
+
+    .food-image-wrap {
+        height: 145px
+    }
+
+    .food-meta {
+        gap: 8px
+    }
+
+    .dashboard-page {
+        padding-left: 5vw;
+        padding-right: 5vw
+    }
+}

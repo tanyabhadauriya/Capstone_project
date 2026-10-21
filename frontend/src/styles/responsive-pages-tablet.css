@@ -1,0 +1,46 @@
+@media(max-width:900px) {
+    .sidebar {
+        width: 195px
+    }
+
+    .hero,
+    .content-section,
+    .dashboard-page,
+    .footer {
+        width: calc(100% - 195px);
+        margin-left: 195px
+    }
+
+    .impact-strip {
+        margin-left: 195px;
+        width: calc(100% - 195px)
+    }
+
+    .hero {
+        padding-left: 23px;
+        padding-right: 23px
+    }
+
+    .content-section,
+    .dashboard-page {
+        padding-left: 23px;
+        padding-right: 23px
+    }
+
+    .footer {
+        padding-left: 23px;
+        padding-right: 23px
+    }
+
+    .dashboard-lower {
+        grid-template-columns: 1fr
+    }
+
+    .dashboard-quick {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .global-search {
+        width: min(390px, 38vw)
+    }
+}

@@ -1,0 +1,23 @@
+import mongoose from "mongoose";
+
+const messageSchema = new mongoose.Schema(
+  {
+    toUser: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+      index: true,
+    },
+    toRole: {
+      type: String,
+      enum: ["provider", "receiver", "admin"],
+      default: null,
+    },
+    title: { type: String, required: true, trim: true, maxlength: 120 },
+    body: { type: String, required: true, trim: true, maxlength: 500 },
+    read: { type: Boolean, default: false },
+  },
+  { timestamps: true },
+);
+
+export const Message = mongoose.model("Message", messageSchema);

@@ -1,0 +1,146 @@
+.sidebar {
+    position: fixed;
+    z-index: 9;
+    left: 0;
+    top: 68px;
+    bottom: 0;
+    width: 220px;
+    background: #fff;
+    border-right: 1px solid #ebeee8;
+    padding: 17px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 7px 18px;
+    border-bottom: 1px solid #eff1ed
+}
+
+.sidebar-avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #e7efda;
+    color: #638155;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800
+}
+
+.sidebar-user strong,
+.sidebar-user small {
+    display: block
+}
+
+.sidebar-user strong {
+    font-size: 10px;
+    color: #46564a;
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.sidebar-user small {
+    font-size: 8px;
+    color: #9aa39a;
+    text-transform: capitalize;
+    margin-top: 3px
+}
+
+.sidebar-group {
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2ee;
+    display: grid;
+    gap: 3px
+}
+
+.sidebar-link {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    color: #7e8980;
+    font-size: 10px;
+    font-weight: 600;
+    transition: .15s
+}
+
+.sidebar-link svg {
+    color: #879587;
+    flex-shrink: 0
+}
+
+.sidebar-link:hover {
+    background: #f6f8f2;
+    color: #52684d
+}
+
+.sidebar-link.selected {
+    background: #eaf1e1;
+    color: #4d7149
+}
+
+.sidebar-link.selected svg {
+    color: #5c8053
+}
+
+.sidebar-badge {
+    margin-left: auto;
+    background: #dfeace;
+    color: #55764c;
+    border-radius: 10px;
+    padding: 2px 6px;
+    font-size: 8px
+}
+
+.message-badge {
+    background: #f7e9d8;
+    color: #997142
+}
+
+.logout-link {
+    color: #9a796d
+}
+
+.sidebar-promise {
+    margin-top: auto;
+    padding: 13px 9px 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #819077
+}
+
+.sidebar-promise>span {
+    height: 28px;
+    width: 28px;
+    background: #edf3e4;
+    border-radius: 9px;
+    display: grid;
+    place-items: center
+}
+
+.sidebar-promise p {
+    font-size: 8px;
+    line-height: 1.4;
+    margin: 0;
+    color: #8e9887
+}
+
+.sidebar-scrim {
+    display: none
+}
+

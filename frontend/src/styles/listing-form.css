@@ -1,0 +1,56 @@
+.listing-form {
+    padding-top: 1px
+}
+
+.listing-form .form-intro {
+    margin-bottom: 14px
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.image-upload {
+    border: 1px dashed #dce4d7;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7d8a7c;
+    font-size: 9px;
+    position: relative;
+    overflow: hidden
+}
+
+.image-upload input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer
+}
+
+.upload-icon {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: #eef3e7;
+    color: #658158;
+    border-radius: 7px
+}
+
+.image-upload img {
+    margin-left: auto;
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    object-fit: cover
+}
+
+.listing-form .full-button {
+    margin-top: 15px
+}
+

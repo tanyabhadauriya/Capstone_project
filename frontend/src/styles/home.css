@@ -1,0 +1,214 @@
+.hero {
+    max-width: 1240px;
+    min-height: 444px;
+    margin: auto;
+    padding: 55px 26px 50px;
+    display: grid;
+    grid-template-columns: 1.03fr .97fr;
+    align-items: center;
+    position: relative
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2
+}
+
+.eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.35px;
+    color: #75876e;
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.eyebrow-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #90a76c;
+    box-shadow: 0 0 0 4px #eaf0de
+}
+
+.hero h1 {
+    font: 800 clamp(40px, 4.35vw, 59px)/1.1 Manrope, sans-serif;
+    letter-spacing: -3.2px;
+    color: #2b4035;
+    margin: 21px 0 13px
+}
+
+.hero h1 span {
+    color: #72916b
+}
+
+.hero-copy {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #7b877d;
+    margin: 0
+}
+
+.hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 26px
+}
+
+.hero-cta .button {
+    padding: 14px 19px
+}
+
+.button-hero-link {
+    padding: 10px 0;
+    color: #48634d;
+    background: transparent
+}
+
+.hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #879088;
+    font-size: 10px;
+    margin-top: 32px
+}
+
+.proof-avatars {
+    display: flex;
+    padding-left: 3px
+}
+
+.proof-avatars span {
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-left: -3px;
+    border: 2px solid var(--cream);
+    background: #ead4b8;
+    color: #6d574a;
+    font-size: 8px;
+    font-weight: 700
+}
+
+.proof-avatars span:nth-child(2) {
+    background: #c6d5b8
+}
+
+.proof-avatars span:nth-child(3) {
+    background: #e4c2aa
+}
+
+.proof-avatars span:nth-child(4) {
+    background: #78916e;
+    color: white
+}
+
+.hero-visual {
+    height: 337px;
+    position: relative;
+    margin-left: 21px
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 7px 12px 12px 33px;
+    border-radius: 46% 46% 21px 21px;
+    background: linear-gradient(0deg, #293d3244, #344e3210 62%), url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=85') center/cover;
+    box-shadow: 0 22px 55px #273d3221
+}
+
+.floating-note {
+    position: absolute;
+    left: -5px;
+    bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 11px 14px;
+    border-radius: 11px;
+    box-shadow: 0 8px 30px #293b2a24
+}
+
+.note-icon {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f3e9e1;
+    color: #b26e4b
+}
+
+.floating-note strong,
+.floating-note small {
+    display: block
+}
+
+.floating-note strong {
+    font: 700 11px Manrope;
+    color: #37473a
+}
+
+.floating-note small {
+    font-size: 9px;
+    color: #929b91;
+    margin-top: 2px
+}
+
+.note-sparkle {
+    color: #9aaf72;
+    margin-left: 8px
+}
+
+.hero-stamp {
+    position: absolute;
+    right: -8px;
+    top: 14px;
+    background: #dce9bc;
+    border-radius: 50%;
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    color: #56734e;
+    transform: rotate(9deg);
+    font: 700 8px Manrope;
+    text-align: center;
+    line-height: 1.2
+}
+
+.hero-stamp svg {
+    width: 18px
+}
+
+.hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none
+}
+
+.decor-one {
+    width: 12px;
+    height: 12px;
+    background: #e1eaba;
+    top: 46px;
+    right: 31%
+}
+
+.decor-two {
+    width: 7px;
+    height: 7px;
+    background: #e4b994;
+    bottom: 50px;
+    left: 50%
+}
+

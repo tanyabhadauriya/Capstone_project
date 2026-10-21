@@ -1,0 +1,59 @@
+.page-form-card {
+    max-width: 700px;
+    padding: 22px;
+    border: 1px solid #e8ebe5;
+    border-radius: 14px;
+    background: #fff
+}
+
+.listing-manage-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 0 12px
+}
+
+.listing-manage-actions>span {
+    font-size: 9px;
+    color: #9b6c60;
+    margin-left: auto
+}
+
+.button-danger {
+    background: #f8efec;
+    color: #a66e62
+}
+
+.button-danger:hover {
+    background: #f3e3de
+}
+
+.admin-request-row {
+    grid-template-columns: 1.2fr 1fr .7fr
+}
+
+.admin-listing-row {
+    grid-template-columns: 1.2fr 1fr .8fr
+}
+
+.admin-listing-button {
+    width: 100%;
+    background: #fff;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #f0f2ee;
+    color: #758278;
+    cursor: pointer
+}
+
+.admin-listing-button:hover {
+    background: #fbfcf9
+}
+
+.admin-empty-row {
+    font-size: 9px;
+    color: #9ba39a;
+    text-align: center;
+    padding: 15px
+}
+

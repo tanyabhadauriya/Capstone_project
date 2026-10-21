@@ -1,0 +1,114 @@
+.admin-panel {
+    margin-top: 22px;
+    border: 1px solid #e8ebe5;
+    border-radius: 13px;
+    background: #fff;
+    overflow: hidden
+}
+
+.admin-panel-head {
+    padding: 17px 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0eb
+}
+
+.admin-panel-head h2 {
+    font: 700 14px Manrope;
+    color: #394b3e;
+    margin: 0 0 4px
+}
+
+.admin-panel-head p {
+    font-size: 9px;
+    color: #929b91;
+    margin: 0
+}
+
+.admin-panel-head>span {
+    font-size: 9px;
+    color: #71826d;
+    background: #f0f4e9;
+    border-radius: 12px;
+    padding: 5px 8px
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr .55fr;
+    gap: 15px;
+    align-items: center;
+    padding: 11px 19px;
+    border-bottom: 1px solid #f0f2ee;
+    font-size: 10px;
+    color: #778278
+}
+
+.admin-row:last-child {
+    border-bottom: 0
+}
+
+.admin-table-heading {
+    font-size: 8px;
+    color: #9aa399;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    background: #fbfcf9
+}
+
+.admin-member {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4e5d51;
+    font-weight: 600
+}
+
+.table-role {
+    margin: 0;
+    padding: 4px 8px
+}
+
+.role-provider {
+    background: #eef4e7;
+    color: #688653
+}
+
+.role-receiver {
+    background: #edf2f5;
+    color: #68879a
+}
+
+.role-admin {
+    background: #f5eee2;
+    color: #9a7846
+}
+
+@media(max-width:660px) {
+    .admin-row {
+        grid-template-columns: 1fr 1.25fr .55fr;
+        gap: 7px;
+        padding: 10px 8px;
+        font-size: 8px
+    }
+
+    .admin-table-heading {
+        font-size: 7px
+    }
+
+    .admin-member {
+        gap: 5px
+    }
+
+    .admin-member .provider-avatar {
+        width: 17px;
+        height: 17px
+    }
+
+    .table-role {
+        font-size: 7px;
+        padding: 4px 6px
+    }
+}
+

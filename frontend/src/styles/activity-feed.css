@@ -1,0 +1,68 @@
+.activity-panel {
+    padding: 14px
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f2ef
+}
+
+.activity-item:last-child {
+    border-bottom: 0
+}
+
+.activity-mark {
+    height: 25px;
+    width: 25px;
+    border-radius: 8px;
+    background: #edf4e6;
+    color: #6e885b;
+    display: grid;
+    place-items: center
+}
+
+.activity-mark svg {
+    width: 14px
+}
+
+.activity-rejected {
+    background: #f8eeeb;
+    color: #ae786c
+}
+
+.activity-pending {
+    background: #f7f2e6;
+    color: #a18952
+}
+
+.activity-collected {
+    background: #edf2f5;
+    color: #6b889b
+}
+
+.activity-item strong,
+.activity-item small {
+    display: block
+}
+
+.activity-item strong {
+    font-size: 8px;
+    color: #58665a
+}
+
+.activity-item small {
+    font-size: 7px;
+    color: #9aa298;
+    margin-top: 3px
+}
+
+.dashboard-empty-note {
+    font-size: 9px;
+    color: #9aa298;
+    text-align: center;
+    padding: 13px 6px
+}
+

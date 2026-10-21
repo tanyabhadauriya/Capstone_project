@@ -1,0 +1,73 @@
+.footer {
+    border-top: 1px solid #e9ece5;
+    padding: 24px max(calc((100vw - 1188px)/2), 5.5vw);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #92998f;
+    background: #fff
+}
+
+.footer-brand {
+    font-size: 16px
+}
+
+.footer-brand .brand-mark {
+    height: 27px;
+    width: 27px
+}
+
+.footer p {
+    font-size: 10px;
+    margin: 0;
+    color: #78847a
+}
+
+.footer-copy {
+    margin-left: auto;
+    font-size: 9px
+}
+
+.toast {
+    position: fixed;
+    z-index: 30;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2b4236;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px #1c302b36;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    animation: toast-in .2s ease
+}
+
+.toast>span {
+    color: #a6ca7d
+}
+
+.toast button {
+    margin-left: 8px;
+    background: transparent;
+    border: 0;
+    color: #d9e4d6;
+    display: grid;
+    place-items: center
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0)
+    }
+}
+

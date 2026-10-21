@@ -1,0 +1,29 @@
+.footer {
+    width: calc(100% - 220px);
+    max-width: none;
+    margin-left: 220px;
+    margin-right: 0
+}
+
+.hero {
+    padding-left: clamp(24px, 4vw, 65px);
+    padding-right: clamp(24px, 4vw, 65px);
+    min-height: 420px
+}
+
+.impact-strip {
+    margin-left: 220px;
+    width: calc(100% - 220px)
+}
+
+.content-section,
+.dashboard-page {
+    padding-left: clamp(24px, 4vw, 65px);
+    padding-right: clamp(24px, 4vw, 65px)
+}
+
+.footer {
+    padding-left: clamp(24px, 4vw, 65px);
+    padding-right: clamp(24px, 4vw, 65px)
+}
+
