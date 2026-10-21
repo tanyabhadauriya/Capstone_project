@@ -1,6 +1,5 @@
-import { httpError } from "../middleware/errors.js";
-
-export function parseDate(value, label = "Availability time") {
+const { httpError } = require("../middleware/errors.js");
+function parseDate(value, label = "Availability time") {
   const date = new Date(value);
   if (!value || Number.isNaN(date.getTime())) {
     throw httpError(400, `Enter a valid ${label.toLowerCase()}.`);
@@ -8,7 +7,7 @@ export function parseDate(value, label = "Availability time") {
   return date;
 }
 
-export function parseQuantity(value) {
+function parseQuantity(value) {
   const quantity = Number(value);
   if (!Number.isInteger(quantity) || quantity < 1) {
     throw httpError(400, "Quantity must be a positive whole number.");
@@ -16,7 +15,7 @@ export function parseQuantity(value) {
   return quantity;
 }
 
-export function parseCoordinate(value, field, min, max) {
+function parseCoordinate(value, field, min, max) {
   if (value === "" || value == null) return null;
   const coordinate = Number(value);
   if (!Number.isFinite(coordinate) || coordinate < min || coordinate > max) {
@@ -28,14 +27,14 @@ export function parseCoordinate(value, field, min, max) {
   return coordinate;
 }
 
-export function parseCoordinates(body) {
+function parseCoordinates(body) {
   return {
     latitude: parseCoordinate(body.latitude, "latitude", -90, 90),
     longitude: parseCoordinate(body.longitude, "longitude", -180, 180),
   };
 }
 
-export function cleanImageUrl(value) {
+function cleanImageUrl(value) {
   const url = String(value || "").trim();
   if (url && !/^https?:\/\//i.test(url)) {
     throw httpError(400, "Image URL must use http or https.");
@@ -43,7 +42,7 @@ export function cleanImageUrl(value) {
   return url;
 }
 
-export function parseNewListing(body) {
+function parseNewListing(body) {
   const name = String(body.name || "").trim();
   const category = String(body.category || "").trim();
   const pickupLocation = String(body.pickupLocation || "").trim();
@@ -68,3 +67,5 @@ export function parseNewListing(body) {
     imageUrl: cleanImageUrl(body.imageUrl),
   };
 }
+
+module.exports = { parseDate, parseQuantity, parseCoordinate, parseCoordinates, cleanImageUrl, parseNewListing };

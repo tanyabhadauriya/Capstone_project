@@ -1,5 +1,4 @@
-import mongoose from "mongoose";
-
+const mongoose = require("mongoose");
 const messageSchema = new mongoose.Schema(
   {
     toUser: {
@@ -20,4 +19,6 @@ const messageSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export const Message = mongoose.model("Message", messageSchema);
+const Message = mongoose.model("Message", messageSchema);
+
+module.exports = { Message };

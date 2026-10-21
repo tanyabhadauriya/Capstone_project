@@ -1,5 +1,4 @@
-import mongoose from "mongoose";
-
+const mongoose = require("mongoose");
 const foodRequestSchema = new mongoose.Schema({
   listing: { type: mongoose.Schema.Types.ObjectId, ref: "Listing", required: true, index: true },
   receiver: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
@@ -10,4 +9,6 @@ const foodRequestSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 foodRequestSchema.index({ listing: 1, receiver: 1, status: 1 });
-export const FoodRequest = mongoose.model("FoodRequest", foodRequestSchema);
+const FoodRequest = mongoose.model("FoodRequest", foodRequestSchema);
+
+module.exports = { FoodRequest };

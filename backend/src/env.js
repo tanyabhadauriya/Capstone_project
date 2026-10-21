@@ -1,6 +1,4 @@
-import dotenv from "dotenv";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const here = path.dirname(fileURLToPath(import.meta.url));
+const dotenv = require("dotenv");
+const path = require("node:path");
+const here = __dirname;
 dotenv.config({ path: path.resolve(here, "../../.env") });

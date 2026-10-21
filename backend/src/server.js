@@ -1,10 +1,9 @@
-import "express-async-errors";
-import "./env.js";
-import mongoose from "mongoose";
-import bcrypt from "bcryptjs";
-import app from "./app.js";
-import { User } from "./models/User.js";
-
+require("express-async-errors");
+require("./env.js");
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const app = require("./app.js");
+const { User } = require("./models/User.js");
 function checkConfig() {
   const missing = ["MONGODB_URI", "JWT_SECRET"].filter((key) => !process.env[key]?.trim());
   if (missing.length) throw new Error(`Missing ${missing.join(" and ")}. Copy .env.example to .env and fill in the required values.`);

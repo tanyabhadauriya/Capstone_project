@@ -1,5 +1,4 @@
-import mongoose from "mongoose";
-
+const mongoose = require("mongoose");
 const listingSchema = new mongoose.Schema(
   {
     provider: {
@@ -49,4 +48,6 @@ listingSchema.index({
   description: "text",
   pickupLocation: "text",
 });
-export const Listing = mongoose.model("Listing", listingSchema);
+const Listing = mongoose.model("Listing", listingSchema);
+
+module.exports = { Listing };

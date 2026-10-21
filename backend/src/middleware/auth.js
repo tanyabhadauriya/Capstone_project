@@ -1,7 +1,6 @@
-import jwt from "jsonwebtoken";
-import { User } from "../models/User.js";
-
-export async function authenticate(req, res, next) {
+const jwt = require("jsonwebtoken");
+const { User } = require("../models/User.js");
+async function authenticate(req, res, next) {
   try {
     const token = (req.get("authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
     if (!token) return res.status(401).json({ message: "Please sign in to continue." });
@@ -15,7 +14,7 @@ export async function authenticate(req, res, next) {
   }
 }
 
-export function authorize(...roles) {
+function authorize(...roles) {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ message: "Please sign in to continue." });
     if (!roles.includes(req.user.role)) return res.status(403).json({ message: "You do not have permission to do that." });
@@ -23,4 +22,6 @@ export function authorize(...roles) {
   };
 }
 
-export const publicUser = (user) => ({ _id: user._id, id: user._id, name: user.name, email: user.email, role: user.role });
+const publicUser = (user) => ({ _id: user._id, id: user._id, name: user.name, email: user.email, role: user.role });
+
+module.exports = { authenticate, authorize, publicUser };

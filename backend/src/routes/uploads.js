@@ -1,10 +1,8 @@
-import { Router } from "express";
-import multer from "multer";
-import { randomUUID } from "node:crypto";
-import ImageKit, { toFile } from "@imagekit/nodejs";
-import { authenticate, authorize } from "../middleware/auth.js";
-import { httpError } from "../middleware/errors.js";
-
+const { Router } = require("express");
+const multer = require("multer");
+const { authenticate, authorize } = require("../middleware/auth.js");
+const { httpError } = require("../middleware/errors.js");
+const { uploadImage } = require("../controllers/uploads.controller.js");
 const router = Router();
 const extensions = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
 const upload = multer({
@@ -16,19 +14,5 @@ const upload = multer({
   },
 });
 
-router.post("/", authenticate, authorize("provider"), upload.single("image"), async (req, res) => {
-  if (!req.file) throw httpError(400, "Choose an image to upload.");
-  const privateKey = process.env.IMAGEKIT_PRIVATE_KEY?.trim();
-  if (!privateKey) throw httpError(503, "Image uploads are not configured. Add IMAGEKIT_PRIVATE_KEY to the project .env file.");
-
-  const imageKit = new ImageKit({ privateKey });
-  const fileName = `${randomUUID()}${extensions[req.file.mimetype]}`;
-  const image = await imageKit.files.upload({
-    file: await toFile(req.file.buffer, fileName),
-    fileName,
-    folder: "/foodshare/listings",
-  });
-  return res.status(201).json({ imageUrl: image.url, fileId: image.fileId });
-});
-
-export default router;
+router.post("/", authenticate, authorize("provider"), upload.single("image"), uploadImage);
+module.exports = router;

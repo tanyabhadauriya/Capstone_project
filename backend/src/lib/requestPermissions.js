@@ -9,7 +9,7 @@ function ownsResource(userId, resourceOwner) {
   return idOf(userId) === idOf(resourceOwner);
 }
 
-export function canChangeRequestStatus({ user, request, listing, nextStatus }) {
+function canChangeRequestStatus({ user, request, listing, nextStatus }) {
   const providerOwnsListing =
     user.role === "provider" && ownsResource(user._id, listing.provider);
   const receiverOwnsRequest =
@@ -30,3 +30,5 @@ export function canChangeRequestStatus({ user, request, listing, nextStatus }) {
 
   return providerCanRespond || receiverCanCollect || providerCanComplete;
 }
+
+module.exports = { canChangeRequestStatus };

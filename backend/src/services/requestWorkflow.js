@@ -1,8 +1,7 @@
-import { FoodRequest } from "../models/FoodRequest.js";
-import { Listing } from "../models/Listing.js";
-import { Message } from "../models/Message.js";
-import { httpError } from "../middleware/errors.js";
-
+const { FoodRequest } = require("../models/FoodRequest.js");
+const { Listing } = require("../models/Listing.js");
+const { Message } = require("../models/Message.js");
+const { httpError } = require("../middleware/errors.js");
 async function reserveListingQuantity(listing, request) {
   const reservation = await Listing.findOneAndUpdate(
     {
@@ -42,7 +41,7 @@ async function reserveListingQuantity(listing, request) {
   }
 }
 
-export async function applyRequestStatus({ request, listing, status }) {
+async function applyRequestStatus({ request, listing, status }) {
   if (status === "accepted") {
     await reserveListingQuantity(listing, request);
     return;
@@ -56,7 +55,7 @@ export async function applyRequestStatus({ request, listing, status }) {
   if (!updated) throw httpError(409, "This request has already been updated.");
 }
 
-export async function sendRequestStatusMessage({ user, request, listing, status }) {
+async function sendRequestStatusMessage({ user, request, listing, status }) {
   const recipient = user.role === "receiver" ? listing.provider._id : request.receiver;
   const titles = {
     accepted: "Your request was accepted",
@@ -70,3 +69,5 @@ export async function sendRequestStatusMessage({ user, request, listing, status 
     body: `${listing.name} is now ${status}.`,
   });
 }
+
+module.exports = { applyRequestStatus, sendRequestStatusMessage };

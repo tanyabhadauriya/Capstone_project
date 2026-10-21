@@ -1,8 +1,8 @@
-export function notFound(req, res) {
+function notFound(req, res) {
   res.status(404).json({ message: "API route not found." });
 }
 
-export function errorHandler(error, req, res, next) {
+function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
   if (error?.name === "ValidationError") {
     const message = Object.values(error.errors).map((item) => item.message).join(" ");
@@ -19,6 +19,8 @@ export function errorHandler(error, req, res, next) {
   return res.status(status).json({ message: status >= 500 ? "Something went wrong on the server." : error.message });
 }
 
-export function httpError(status, message) {
+function httpError(status, message) {
   return Object.assign(new Error(message), { status });
 }
+
+module.exports = { notFound, errorHandler, httpError };

@@ -1,14 +1,13 @@
-import "./env.js";
-import express from "express";
-import cors from "cors";
-import helmet from "helmet";
-import authRoutes from "./routes/auth.js";
-import listingRoutes from "./routes/listings.js";
-import requestRoutes from "./routes/requests.js";
-import communityRoutes from "./routes/community.js";
-import uploadRoutes from "./routes/uploads.js";
-import { errorHandler, notFound } from "./middleware/errors.js";
-
+require("./env.js");
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const authRoutes = require("./routes/auth.js");
+const listingRoutes = require("./routes/listings.js");
+const requestRoutes = require("./routes/requests.js");
+const communityRoutes = require("./routes/community.js");
+const uploadRoutes = require("./routes/uploads.js");
+const { errorHandler, notFound } = require("./middleware/errors.js");
 const app = express();
 const origins = (process.env.CLIENT_ORIGIN || "http://localhost:5173").split(",").map((origin) => origin.trim()).filter(Boolean);
 
@@ -27,7 +26,4 @@ app.use("/api/uploads", uploadRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-export default app;
-
-
-
+module.exports = app;
