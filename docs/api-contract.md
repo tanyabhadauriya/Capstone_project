@@ -33,6 +33,7 @@ Create listing body fields: `{ name, category, quantity, unit, availableUntil, p
 | POST | `/requests` | Receiver | `{ listingId, quantity, pickupTime, note }`; creates a pending request |
 | GET | `/requests` | Signed in | Receivers see their requests; providers see requests for their listings; admins see all |
 | PATCH | `/requests/:id/status` | Role and ownership checked | Provider: pending → accepted/rejected; receiver: accepted → collected; provider: collected → completed |
+| DELETE | `/requests/:id` | Signed in, request participant checked | Hides the request from the current user’s list |
 
 Acceptance atomically reserves the requested quantity from the listing. Requests that exceed remaining stock are rejected. Rejection does not reserve stock.
 
@@ -43,6 +44,7 @@ Acceptance atomically reserves the requested quantity from the listing. Requests
 | GET | `/stats` | Public | Counts listings, completed requests, providers, receivers, and completed portions |
 | GET | `/messages` | Signed in | Notifications addressed to the user or role |
 | PATCH | `/messages/:id/read` | Signed in, recipient checked | Marks one message read |
+| DELETE | `/messages/:id` | Signed in, recipient checked | Hides one message from the current user's inbox |
 | GET | `/admin/overview` | Admin | Summary counts and recent users, listings, and requests |
 
 `GET /health` is public and returns `{ status: "ok", service: "foodshare-api" }` when the API process is running.

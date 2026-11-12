@@ -1,6 +1,6 @@
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Trash2 } from "lucide-react";
 
-export function MessagesView({ messages, busy, onRead }) {
+export function MessagesView({ messages, busy, onRead, onDelete }) {
   return (
     <div className="messages-list">
       {messages.length ? (
@@ -20,15 +20,25 @@ export function MessagesView({ messages, busy, onRead }) {
               <p>{message.body}</p>
               <small>{new Date(message.createdAt).toLocaleString()}</small>
             </div>
-            {!message.read && (
+            <div className="message-actions">
+              {!message.read && (
+                <button
+                  className="text-button"
+                  disabled={busy}
+                  onClick={() => onRead(message)}
+                >
+                  Mark read
+                </button>
+              )}
               <button
-                className="text-button"
+                className="text-button message-delete"
                 disabled={busy}
-                onClick={() => onRead(message)}
+                onClick={() => onDelete(message)}
+                aria-label={`Delete message: ${message.title}`}
               >
-                Mark read
+                <Trash2 size={13} /> Delete
               </button>
-            )}
+            </div>
           </article>
         ))
       ) : (

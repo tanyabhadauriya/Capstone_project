@@ -88,6 +88,9 @@ export function WorkspacePage({
               token,
             );
           })}
+          onDeleteMessage={(message) => act(async () => {
+            await request(`/api/messages/${message._id}`, { method: "DELETE" }, token);
+          })}
         />
       )}
     </main>
@@ -118,7 +121,7 @@ function WorkspaceContent(props) {
   if (page === "add" && user.role === "provider") {
     return <WorkspaceListingForm {...props} />;
   }
-  if (page === "messages") return <MessagesView messages={messages} busy={props.busy} onRead={props.onReadMessage} />;
+  if (page === "messages") return <MessagesView messages={messages} busy={props.busy} onRead={props.onReadMessage} onDelete={props.onDeleteMessage} />;
   if (page === "profile") return <ProfilePage user={user} signOut={signOut} />;
   if (page === "admin" && user.role === "admin") {
     return <AdminPanel overview={adminOverview} onOpen={openListing} />;

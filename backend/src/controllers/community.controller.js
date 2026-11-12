@@ -3,6 +3,12 @@ const { User } = require("../models/User.js");
 const { Listing } = require("../models/Listing.js");
 const { FoodRequest } = require("../models/FoodRequest.js");
 const { Message } = require("../models/Message.js");
+const messageRecipientFilter = (user) => ({
+  $and: [
+    { $or: [{ toUser: user._id }, { toUser: null, toRole: user.role }] },
+    { deletedBy: { $ne: user._id } },
+  ],
+});
 const { publicUser } = require("../middleware/auth.js");
 async function getStats(req, res) {
   try {
@@ -27,7 +33,7 @@ async function getStats(req, res) {
 
 async function getMessages(req, res) {
   try {
-    const messages = await Message.find({ $or: [{ toUser: req.user._id }, { toRole: req.user.role }] }).sort({ createdAt: -1 });
+    const messages = await Message.find(messageRecipientFilter(req.user)).sort({ createdAt: -1 });
     return res.json({ messages });
 
   } catch (error) {
@@ -41,13 +47,30 @@ async function markMessageRead(req, res) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: "Message not found." });
     const message = await Message.findOneAndUpdate(
-      { _id: req.params.id, $or: [{ toUser: req.user._id }, { toRole: req.user.role }] },
+      { _id: req.params.id, ...messageRecipientFilter(req.user) },
       { $set: { read: true } },
       { new: true },
     );
     if (!message) return res.status(404).json({ message: "Message not found." });
     return res.json({ message });
 
+  } catch (error) {
+    console.error(error);
+    const status = error.status || (error.code === 11000 ? 409 : error.name === "ValidationError" ? 400 : 500);
+    return res.status(status).json({ message: status >= 500 ? "Something went wrong on the server." : error.message });
+  }
+}
+
+async function deleteMessage(req, res) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: "Message not found." });
+    const message = await Message.findOneAndUpdate(
+      { _id: req.params.id, ...messageRecipientFilter(req.user) },
+      { $addToSet: { deletedBy: req.user._id } },
+      { new: true },
+    );
+    if (!message) return res.status(404).json({ message: "Message not found." });
+    return res.json({ message: "Message deleted." });
   } catch (error) {
     console.error(error);
     const status = error.status || (error.code === 11000 ? 409 : error.name === "ValidationError" ? 400 : 500);
@@ -75,4 +98,4 @@ async function getAdminOverview(req, res) {
   }
 }
 
-module.exports = { getStats, getMessages, markMessageRead, getAdminOverview };
+module.exports = { getStats, getMessages, markMessageRead, deleteMessage, getAdminOverview };

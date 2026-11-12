@@ -11,7 +11,7 @@ const requestPopulate = [
 
 async function getRequests(req, res) {
   try {
-    const filter = {};
+    const filter = { deletedBy: { $ne: req.user._id } };
     if (req.user.role === "receiver") filter.receiver = req.user._id;
     if (req.user.role === "provider") {
       const ownedListings = await Listing.find({ provider: req.user._id }).distinct("_id");
@@ -61,6 +61,32 @@ async function createRequest(req, res) {
   }
 }
 
+async function deleteRequest(req, res) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: "Request not found." });
+    const filter = { _id: req.params.id, deletedBy: { $ne: req.user._id } };
+    if (req.user.role === "receiver") {
+      filter.receiver = req.user._id;
+    } else if (req.user.role === "provider") {
+      const ownedListings = await Listing.find({ provider: req.user._id }).distinct("_id");
+      filter.listing = { $in: ownedListings };
+    } else if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "You do not have permission to do that." });
+    }
+    const request = await FoodRequest.findOneAndUpdate(
+      filter,
+      { $addToSet: { deletedBy: req.user._id } },
+      { new: true },
+    );
+    if (!request) return res.status(404).json({ message: "Request not found." });
+    return res.json({ message: "Request removed from your list." });
+  } catch (error) {
+    console.error(error);
+    const status = error.status || (error.code === 11000 ? 409 : error.name === "ValidationError" ? 400 : 500);
+    return res.status(status).json({ message: status >= 500 ? "Something went wrong on the server." : error.message });
+  }
+}
+
 async function updateRequestStatus(req, res) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: "Request not found." });
@@ -82,4 +108,4 @@ async function updateRequestStatus(req, res) {
   }
 }
 
-module.exports = { getRequests, createRequest, updateRequestStatus };
+module.exports = { getRequests, createRequest, updateRequestStatus, deleteRequest };

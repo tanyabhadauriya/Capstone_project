@@ -70,6 +70,7 @@ export function ListingDetails({
             <MapPin size={14} /> View map
           </button>
         </div>
+        {canManage && error && <div className="form-error">{error}</div>}
         {canManage && (
           <div className="listing-manage-actions">
             <button

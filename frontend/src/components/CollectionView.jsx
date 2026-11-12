@@ -2,7 +2,7 @@ import { ArrowRight, Truck } from "lucide-react";
 import { useState } from "react";
 import { RequestRow } from "./RequestRow.jsx";
 
-export function CollectionView({ requests, user, busy, onStatus }) {
+export function CollectionView({ requests, user, busy, onStatus, onDelete }) {
   const [filter, setFilter] = useState("all");
   const stages = ["all", "accepted", "collected", "completed"];
   const visible = requests.filter(
@@ -50,6 +50,7 @@ export function CollectionView({ requests, user, busy, onStatus }) {
               item={item}
               user={user}
               onStatus={(status) => onStatus(item, status)}
+              onDelete={onDelete}
               busy={busy}
             />
           ))}

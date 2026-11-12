@@ -180,6 +180,17 @@ export function ListingForm({ onSubmit, error, busy, initial }) {
         </span>
         {image && <img src={image} alt="Food preview" />}
       </label>
+      <label className="field-label">
+        Or paste an image URL <span className="optional">(optional)</span>
+        <input
+          name="imageUrl"
+          type="url"
+          value={image.startsWith("blob:") ? "" : image}
+          onChange={(e) => setImage(e.target.value)}
+          placeholder="https://example.com/your-food-photo.jpg"
+          maxLength="2000"
+        />
+      </label>
       {uploadError && <div className="form-error">{uploadError}</div>}
       {error && <div className="form-error">{error}</div>}
       <button

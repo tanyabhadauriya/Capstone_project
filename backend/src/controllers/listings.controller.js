@@ -9,7 +9,7 @@ const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 async function getMyListings(req, res) {
   try {
-    const listings = await populated(Listing.find({ provider: req.user._id }).sort({ createdAt: -1 }));
+    const listings = await populated(Listing.find({ provider: req.user._id, status: { $ne: "removed" } }).sort({ createdAt: -1 }));
     return res.json({ listings });
 
   } catch (error) {

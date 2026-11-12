@@ -5,6 +5,7 @@ const foodRequestSchema = new mongoose.Schema({
   quantity: { type: Number, required: true, min: 1, validate: Number.isInteger },
   pickupTime: { type: Date, required: true },
   note: { type: String, default: "", trim: true, maxlength: 600 },
+  deletedBy: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   status: { type: String, enum: ["pending", "accepted", "rejected", "collected", "completed"], default: "pending", index: true },
 }, { timestamps: true });
 

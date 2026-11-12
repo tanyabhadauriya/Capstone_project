@@ -1,7 +1,7 @@
-import { Check, CheckCircle2, Clock3, MapPin, PackageCheck } from "lucide-react";
+import { Check, CheckCircle2, Clock3, MapPin, PackageCheck, Trash2 } from "lucide-react";
 import { dateText, units } from "../utils.js";
 import { StatusBadge } from "./StatusBadge.jsx";
-export function RequestRow({ item, user, onStatus, busy }) {
+export function RequestRow({ item, user, onStatus, onDelete, busy }) {
   const isProvider = user.role === "provider";
   const listing = item.listing || {};
   const canRespondToPendingRequest = isProvider && item.status === "pending";
@@ -63,6 +63,14 @@ export function RequestRow({ item, user, onStatus, busy }) {
             <CheckCircle2 size={14} /> Complete
           </button>
         )}
+        <button
+          className="button button-outline small-button request-delete"
+          disabled={busy}
+          onClick={() => onDelete(item)}
+          aria-label={`Delete request for ${listing.name || "food listing"}`}
+        >
+          <Trash2 size={13} /> Delete
+        </button>
       </div>
     </article>
   );

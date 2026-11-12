@@ -17,6 +17,7 @@ import {
   Map,
   MapPin,
   Menu,
+  MessageCircle,
   PackageCheck,
   Plus,
   Search,
@@ -40,6 +41,7 @@ export const sidebarGroups = [
   [
     { id: "requests", label: "My Requests", icon: Inbox },
     { id: "collection", label: "Collection Status", icon: Truck },
+    { id: "messages", label: "Messages", icon: MessageCircle },
     { id: "map", label: "Map", icon: Map },
   ],
   [
