@@ -1,7 +1,6 @@
 import {
   ArrowDownRight,
   ArrowRight,
-  ArrowUpRight,
   Bell,
   Check,
   CheckCircle2,
@@ -30,15 +29,12 @@ import {
   X,
 } from "lucide-react";
 import { dateText, initials } from "../utils.js";
-import { foodPhotos } from "./FoodComponents.jsx";
 
 export function DashboardActivity({
-  listings,
   requests,
   onBrowse,
   onAdd,
   onMap,
-  onOpen,
 }) {
   const recent = [...requests]
     .sort(
@@ -49,47 +45,6 @@ export function DashboardActivity({
     .slice(0, 4);
   return (
     <section className="dashboard-lower">
-      <div className="dashboard-recent">
-        <div className="subsection-heading">
-          <div>
-            <h2>Recent food listings</h2>
-            <p>Good finds shared in your community.</p>
-          </div>
-          <button className="text-button" onClick={onBrowse}>
-            View all <ArrowRight size={14} />
-          </button>
-        </div>
-        {listings.slice(0, 5).map((item, i) => (
-          <button
-            className="compact-food-row"
-            key={item._id}
-            onClick={() => onOpen(item)}
-          >
-            <img
-              src={
-                item.imageUrl ||
-                `https://images.unsplash.com/${foodPhotos[i % foodPhotos.length]}?auto=format&fit=crop&w=120&q=70`
-              }
-              alt=""
-            />
-            <span className="compact-food-copy">
-              <strong>{item.name}</strong>
-              <small>
-                <MapPin size={12} /> {item.pickupLocation}
-              </small>
-            </span>
-            <span className="compact-quantity">
-              {item.availableQuantity} {item.unit || "portions"}
-            </span>
-            <ArrowRight size={14} />
-          </button>
-        ))}
-        {!listings.length && (
-          <p className="dashboard-empty-note">
-            No active listings at the moment.
-          </p>
-        )}
-      </div>
       <div className="dashboard-quick">
         <section className="quick-panel">
           <div className="subsection-heading">
@@ -191,15 +146,9 @@ export function ImpactStat({ value, label }) {
     </div>
   );
 }
-export function Metric({ icon, label, value, hint }) {
+export function Metric({ label, value, hint }) {
   return (
     <div className="metric-card">
-      <div className="metric-top">
-        <span className="metric-icon">{icon}</span>
-        <span className="metric-trend">
-          <ArrowUpRight size={15} />
-        </span>
-      </div>
       <strong>{Number(value || 0).toLocaleString()}</strong>
       <span className="metric-label">{label}</span>
       <small>{hint}</small>

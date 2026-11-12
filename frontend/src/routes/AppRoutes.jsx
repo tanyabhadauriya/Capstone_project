@@ -41,7 +41,6 @@ export function AppRoutes({
         error={error}
         setError={setError}
         listings={listings}
-        stats={stats}
         openListing={openListing}
         selectPage={selectPage}
       />

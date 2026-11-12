@@ -137,30 +137,6 @@
     padding: 16px
 }
 
-.metric-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px
-}
-
-.metric-icon {
-    width: 31px;
-    height: 31px;
-    border-radius: 10px;
-    background: #eff3e8;
-    color: #6c855d;
-    display: grid;
-    place-items: center
-}
-
-.metric-icon svg {
-    width: 16px
-}
-
-.metric-trend {
-    color: #9bb083
-}
 
 .metric-card>strong {
     display: block;
@@ -190,4 +166,3 @@
 .panel-empty {
     margin-top: 15px
 }
-

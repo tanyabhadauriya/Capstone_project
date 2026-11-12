@@ -30,3 +30,5 @@
 @import "./styles/responsive-pages-tablet.css";
 @import "./styles/responsive-pages-mobile.css";
 @import "./styles/map-overrides.css";
+@import "./styles/typography.css";
+@import "./styles/responsive-fixes.css";

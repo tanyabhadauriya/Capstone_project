@@ -23,6 +23,7 @@ export function WorkspacePage({
   setPage,
   setNotice,
   error,
+  setError,
   busy,
   token,
   act,
@@ -50,6 +51,13 @@ export function WorkspacePage({
           </button>
         )}
       </header>
+
+      {error && page !== "add" && (
+        <div className="error-banner" role="alert">
+          <span>{error}</span>
+          <button type="button" aria-label="Dismiss error" onClick={() => setError("")}>×</button>
+        </div>
+      )}
 
       {page === "map" ? (
         <MapPage

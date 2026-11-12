@@ -1,6 +1,5 @@
-import { ArrowRight, ArrowUpRight, Compass, Heart, Leaf, MapPin, Sparkles, Utensils, X } from "lucide-react";
+import { ArrowRight, Compass, Heart, Leaf, MapPin, Utensils, X } from "lucide-react";
 import { FoodCard } from "./FoodComponents.jsx";
-import { ImpactStat } from "./Dashboard.jsx";
 
 export function DiscoveryPage({
   page,
@@ -16,7 +15,6 @@ export function DiscoveryPage({
   error,
   setError,
   listings,
-  stats,
   openListing,
   selectPage,
 }) {
@@ -40,33 +38,6 @@ export function DiscoveryPage({
                 <br className="desktop-only" /> Find surplus food near you, or
                 pass it along.
               </p>
-              <div className="hero-cta">
-                <button
-                  className="button button-dark"
-                  onClick={() =>
-                    document
-                      .getElementById("food-listings")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                >
-                  Find food near you <ArrowRight size={16} />
-                </button>
-                <button
-                  className="button button-hero-link"
-                  onClick={() => selectPage("add")}
-                >
-                  I have food to share <ArrowUpRight size={16} />
-                </button>
-              </div>
-              <div className="hero-proof">
-                <div className="proof-avatars">
-                  <span>R</span>
-                  <span>M</span>
-                  <span>A</span>
-                  <span>+</span>
-                </div>
-                <span>Good people making good things happen</span>
-              </div>
             </div>
             <div className="hero-visual">
               <div
@@ -74,56 +45,11 @@ export function DiscoveryPage({
                 role="img"
                 aria-label="Fresh vegetables and ingredients ready to share"
               />
-              <div className="floating-note">
-                <span className="note-icon">
-                  <Heart size={15} fill="currentColor" />
-                </span>
-                <span>
-                  <strong>Good food, found.</strong>
-                  <small>Shared with your community</small>
-                </span>
-                <Sparkles className="note-sparkle" size={17} />
-              </div>
-              <div className="hero-stamp">
-                <Leaf size={18} />
-                <span>
-                  share more
-                  <br />
-                  waste less
-                </span>
-              </div>
             </div>
             <div className="hero-decoration decor-one" />
             <div className="hero-decoration decor-two" />
           </section>
 
-          <section className="impact-strip" aria-label="FoodShare impact">
-            <div className="impact-intro">
-              <span className="impact-leaf">
-                <Leaf size={19} />
-              </span>
-              <span>
-                Small shares.
-                <br />
-                <strong>Big impact.</strong>
-              </span>
-            </div>
-            <ImpactStat
-              value={stats.foodRedistributed.toLocaleString()}
-              label="portions shared"
-            />
-            <ImpactStat
-              value={stats.completedRequests.toLocaleString()}
-              label="successful pickups"
-            />
-            <ImpactStat
-              value={stats.providers.toLocaleString()}
-              label="local food heroes"
-            />
-            <div className="impact-footnote">
-              Every portion counts <Heart size={13} fill="currentColor" />
-            </div>
-          </section>
 
           <main className="content-section" id="food-listings">
             <div className="section-heading">
@@ -185,9 +111,9 @@ export function DiscoveryPage({
               </div>
             </div>
             {error && (
-              <div className="error-banner">
+              <div className="error-banner" role="alert">
                 <span>{error}</span>
-                <button onClick={() => setError("")}>
+                <button type="button" aria-label="Dismiss error" onClick={() => setError("")}>
                   <X size={16} />
                 </button>
               </div>

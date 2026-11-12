@@ -1,4 +1,5 @@
 const { httpError } = require("../lib/httpError.js");
+const { isIP } = require("node:net");
 function parseDate(value, label = "Availability time") {
   const date = new Date(value);
   if (!value || Number.isNaN(date.getTime())) {
@@ -36,10 +37,31 @@ function parseCoordinates(body) {
 
 function cleanImageUrl(value) {
   const url = String(value || "").trim();
-  if (url && !/^https?:\/\//i.test(url)) {
-    throw httpError(400, "Image URL must use http or https.");
+  if (!url) return "";
+  if (url.length > 1000) throw httpError(400, "Image URL is too long.");
+
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw httpError(400, "Enter a valid public image URL.");
   }
-  return url;
+
+  const hostname = parsed.hostname.toLowerCase();
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.username ||
+    parsed.password ||
+    (parsed.port && parsed.port !== "443") ||
+    isIP(hostname.replace(/^\[|\]$/g, "")) ||
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    hostname.endsWith(".local") ||
+    hostname.endsWith(".internal")
+  ) {
+    throw httpError(400, "Use a public HTTPS image URL.");
+  }
+  return parsed.toString();
 }
 
 function parseNewListing(body) {

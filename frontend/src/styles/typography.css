@@ -1,0 +1,353 @@
+/* Typography system: distinct display, dashboard, and body styles. */
+:root {
+    --type-body: 17px;
+    --type-ui: 15px;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+}
+
+.topbar .brand,
+.sidebar-link,
+.category-chip,
+.filter-select,
+.metric-label {
+    font-family: "Nunito Sans", sans-serif;
+}
+
+.topbar .brand {
+    font-size: 24px;
+}
+
+.sidebar-user strong {
+    font-size: 13px;
+}
+
+.sidebar-user small {
+    font-size: 11px;
+}
+
+.sidebar-link {
+    gap: 0;
+    font-size: 15px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.selected {
+    background: transparent;
+}
+
+.sidebar-link.selected {
+    color: #36563f;
+}
+
+.global-search input,
+.search-box input {
+    font-size: 14px;
+}
+
+/* Main page headings use the heavier display face. */
+.hero h1,
+.section-heading h2,
+.dashboard-header h1,
+.welcome-copy h2,
+.card-title-row h3,
+.request-title,
+.message-title-row h3 {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+}
+
+.eyebrow,
+.modal-eyebrow,
+.welcome-pill {
+    display: none;
+}
+
+.hero h1 {
+    margin-top: 0;
+    font-size: clamp(52px, 4.8vw, 70px);
+    line-height: 1.08;
+    letter-spacing: -2.8px;
+}
+
+.hero-copy {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.hero-cta .button,
+.button {
+    font-size: var(--type-ui);
+}
+
+.small-button {
+    font-size: 13px;
+}
+
+.section-heading h2,
+.dashboard-header h1 {
+    margin-top: 0;
+    font-size: clamp(36px, 3.2vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.section-heading p,
+.dashboard-header p {
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.nearby-tag,
+.category-chip,
+.filter-select {
+    font-size: 14px;
+}
+
+.search-box {
+    height: 42px;
+}
+
+.card-title-row h3 {
+    font-size: 19px;
+}
+
+.food-category {
+    font-size: 11px;
+}
+
+.food-meta span {
+    font-size: 13px;
+}
+
+.provider-name,
+.quantity-pill {
+    font-size: 12px;
+}
+
+.metric-card > strong {
+    font-size: 28px;
+}
+
+.metric-label {
+    font-size: 13px;
+}
+
+.metric-card small {
+    font-size: 12px;
+}
+
+/* Quick Actions and Recent Activity intentionally use different heading faces. */
+.quick-panel .subsection-heading h2 {
+    margin: 0 0 5px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+
+.activity-panel .subsection-heading h2 {
+    margin: 0 0 5px;
+    font-family: "Nunito Sans", "Trebuchet MS", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.45px;
+}
+
+.quick-panel .subsection-heading p,
+.activity-panel .subsection-heading p {
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.quick-action strong {
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.quick-action small {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.compact-food-copy strong {
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+}
+
+.compact-food-copy small,
+.compact-quantity,
+.activity-item strong,
+.activity-item small {
+    font-family: "DM Sans", sans-serif;
+}
+
+.compact-food-copy small,
+.compact-quantity,
+.activity-item small {
+    font-size: 12px;
+}
+
+.activity-item strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.request-card p,
+.request-note {
+    font-size: 13px;
+}
+
+.status-label {
+    font-size: 11px;
+}
+
+.message-title-row h3 {
+    font-size: 16px;
+}
+
+.message-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message-card small {
+    font-size: 12px;
+}
+
+.field-label {
+    font-size: 14px;
+}
+
+.field-label input,
+.field-label select,
+.field-label textarea,
+.form-intro {
+    font-size: 15px;
+}
+
+.error-banner {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.error-banner span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .hero h1 {
+        font-size: clamp(44px, 5.2vw, 58px);
+    }
+
+    .subsection-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 660px) {
+    body {
+        font-size: 15px;
+    }
+
+    .topbar .brand {
+        font-size: 21px;
+    }
+
+    .sidebar-link {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 48px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-copy {
+        font-size: 15px;
+    }
+
+    .hero-cta .button,
+    .button {
+        font-size: 14px;
+    }
+
+    .small-button {
+        font-size: 12px;
+    }
+
+    .section-heading h2,
+    .dashboard-header h1 {
+        font-size: clamp(30px, 7.5vw, 38px);
+    }
+
+    .section-heading p,
+    .dashboard-header p {
+        font-size: 14px;
+    }
+
+    .category-chip,
+    .filter-select {
+        font-size: 13px;
+    }
+
+    .card-title-row h3 {
+        font-size: 16px;
+    }
+
+    .food-meta span,
+    .provider-name {
+        font-size: 11px;
+    }
+
+    .quick-panel .subsection-heading h2,
+    .activity-panel .subsection-heading h2 {
+        font-size: 21px;
+    }
+
+    .quick-panel .subsection-heading p,
+    .activity-panel .subsection-heading p {
+        font-size: 13px;
+    }
+
+    .quick-action strong {
+        font-size: 14px;
+    }
+
+    .quick-action small {
+        font-size: 12px;
+    }
+
+    .activity-item strong {
+        font-size: 13px;
+    }
+
+    .activity-item small {
+        font-size: 11px;
+    }
+
+    .request-title {
+        font-size: 14px;
+    }
+
+    .message-title-row h3 {
+        font-size: 15px;
+    }
+
+    .message-card p,
+    .field-label input,
+    .field-label select,
+    .field-label textarea {
+        font-size: 13px;
+    }
+}

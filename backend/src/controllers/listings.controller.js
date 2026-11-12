@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const { Listing } = require("../models/Listing.js");
 const { FoodRequest } = require("../models/FoodRequest.js");
 const { httpError } = require("../lib/httpError.js");
+const { storeRemoteImage } = require("../services/imageStorage.js");
 const { cleanImageUrl, parseCoordinate, parseDate, parseNewListing, parseQuantity } = require("../lib/listingValidation.js");
 const providerFields = "name";
 const populated = (query) => query.populate("provider", providerFields);
@@ -64,6 +65,7 @@ async function getListing(req, res) {
 async function createListing(req, res) {
   try {
     const listingInput = parseNewListing(req.body);
+    listingInput.imageUrl = await storeRemoteImage(listingInput.imageUrl);
     const listing = await Listing.create({ provider: req.user._id, ...listingInput, availableQuantity: listingInput.quantity });
     await listing.populate("provider", providerFields);
     return res.status(201).json({ listing });
@@ -95,7 +97,9 @@ async function updateListing(req, res) {
     for (const field of ["name", "category", "unit", "pickupLocation", "description"]) {
       if (req.body[field] !== undefined) listing[field] = String(req.body[field]).trim();
     }
-    if (req.body.imageUrl !== undefined) listing.imageUrl = cleanImageUrl(req.body.imageUrl);
+    if (req.body.imageUrl !== undefined) {
+      listing.imageUrl = await storeRemoteImage(cleanImageUrl(req.body.imageUrl));
+    }
     if (req.body.availableUntil !== undefined) {
       const availableUntil = parseDate(req.body.availableUntil);
       if (availableUntil <= new Date()) return res.status(400).json({ message: "Availability time must be in the future." });

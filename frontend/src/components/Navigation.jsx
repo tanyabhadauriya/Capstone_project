@@ -76,7 +76,6 @@ export function Sidebar({ page, user, open, activeRequests, onSelect }) {
                 className={`sidebar-link ${page === item.id ? "selected" : ""} ${item.logout ? "logout-link" : ""}`}
                 onClick={() => onSelect(item.id)}
               >
-                <item.icon size={17} />
                 <span>{item.label}</span>
                 {item.id === "requests" && activeRequests > 0 && (
                   <b className="sidebar-badge">{activeRequests}</b>

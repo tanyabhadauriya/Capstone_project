@@ -19,12 +19,20 @@
     overflow: auto
 }
 
+.map-list-panel > .subsection-heading h2 {
+    font-size: 17px;
+}
+
+.map-list-panel > .subsection-heading p {
+    font-size: 12px;
+}
+
 .map-result-count {
     background: #eef3e7;
     color: #658158;
     border-radius: 12px;
     padding: 4px 8px;
-    font-size: 9px
+    font-size: 12px
 }
 
 .map-listing {
@@ -60,13 +68,13 @@
 }
 
 .map-listing strong {
-    font-size: 9px;
+    font-size: 14px;
     color: #4b5c4d;
     margin: 1px 0 4px
 }
 
 .map-listing small {
-    font-size: 8px;
+    font-size: 12px;
     color: #8b958b;
     line-height: 1.5
 }
@@ -94,7 +102,7 @@
     padding: 7px 9px;
     border-radius: 7px;
     color: #536b4c;
-    font-size: 8px;
+    font-size: 12px;
     box-shadow: 0 3px 10px #263b3316
 }
 
@@ -107,13 +115,13 @@
 }
 
 .map-selected-summary h3 {
-    font: 700 13px Manrope;
+    font: 700 16px Manrope;
     color: #435445;
     margin: 5px 0
 }
 
 .map-selected-summary p {
-    font-size: 9px;
+    font-size: 12px;
     color: #89948b;
     margin: 0;
     display: flex;
@@ -122,12 +130,12 @@
 }
 
 .map-selected-summary .button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 9px 11px
 }
 
 .map-empty {
-    font-size: 9px;
+    font-size: 13px;
     text-align: center;
     color: #9aa298;
     padding: 18px 7px

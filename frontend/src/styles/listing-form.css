@@ -54,3 +54,10 @@
     margin-top: 15px
 }
 
+
+.image-url-note {
+    display: block;
+    margin-top: -5px;
+    color: #748174;
+    font-size: 12px;
+}

@@ -182,6 +182,7 @@ export function ListingForm({ onSubmit, error, busy, initial }) {
       </label>
       <label className="field-label">
         Or paste an image URL <span className="optional">(optional)</span>
+        <small className="image-url-note">When you save, this image is copied to ImageKit.</small>
         <input
           name="imageUrl"
           type="url"
