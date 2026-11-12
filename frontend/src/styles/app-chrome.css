@@ -42,7 +42,8 @@
 }
 
 .top-actions {
-    margin-left: 0
+    margin-left: auto;
+    justify-content: flex-end
 }
 
 .icon-action {

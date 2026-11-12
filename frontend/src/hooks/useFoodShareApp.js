@@ -99,6 +99,7 @@ export function useFoodShareApp() {
   };
 
   const signOut = () => {
+    request("/api/auth/logout", { method: "POST" }, token).catch(() => {});
     setSession(null);
     localStorage.removeItem("foodshare-session");
     setPage("discover");

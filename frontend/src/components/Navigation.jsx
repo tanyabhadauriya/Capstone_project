@@ -17,7 +17,6 @@ import {
   Map,
   MapPin,
   Menu,
-  MessageCircle,
   PackageCheck,
   Plus,
   Search,
@@ -42,7 +41,6 @@ export const sidebarGroups = [
     { id: "requests", label: "My Requests", icon: Inbox },
     { id: "collection", label: "Collection Status", icon: Truck },
     { id: "map", label: "Map", icon: Map },
-    { id: "messages", label: "Messages", icon: MessageCircle },
   ],
   [
     { id: "admin", label: "Admin Panel", icon: Settings, admin: true },
@@ -50,7 +48,7 @@ export const sidebarGroups = [
     { id: "logout", label: "Logout", icon: LogOut, logout: true },
   ],
 ];
-export function Sidebar({ page, user, open, activeRequests, unread, onSelect }) {
+export function Sidebar({ page, user, open, activeRequests, onSelect }) {
   return (
     <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
       <div className="sidebar-user">
@@ -80,9 +78,6 @@ export function Sidebar({ page, user, open, activeRequests, unread, onSelect }) 
                 <span>{item.label}</span>
                 {item.id === "requests" && activeRequests > 0 && (
                   <b className="sidebar-badge">{activeRequests}</b>
-                )}
-                {item.id === "messages" && unread > 0 && (
-                  <b className="sidebar-badge message-badge">{unread}</b>
                 )}
               </button>
             ))}

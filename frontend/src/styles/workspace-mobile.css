@@ -43,49 +43,58 @@
 @media(max-width:660px) {
 
     .welcome-card {
-        min-height: 195px;
-        padding: 23px 18px
+        min-height: 0;
+        padding: 20px 18px;
+        gap: 12px;
+        flex-wrap: wrap
+    }
+
+    .welcome-copy {
+        flex: 1 1 55%
     }
 
     .welcome-copy h2 {
-        font-size: 24px
+        font-size: 21px
     }
 
     .welcome-copy p {
-        max-width: 190px;
-        font-size: 9px;
+        max-width: 210px;
+        font-size: 10px;
         line-height: 1.5
     }
 
     .welcome-art {
-        width: 40%
+        flex: 0 0 105px
     }
 
-    .art-circle {
-        width: 116px;
-        height: 116px
+    .welcome-art svg {
+        width: 105px
     }
 
-    .art-circle svg {
-        width: 48px
+    .welcome-summary {
+        flex: 1 1 100%;
+        min-width: 0;
+        border-left: 0;
+        border-top: 1px solid #d9e1cf;
+        padding: 12px 0 0;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 7px
     }
 
-    .art-stat {
-        right: -7px;
-        bottom: 4px;
-        padding: 9px 11px
+    .welcome-summary strong {
+        font-size: 21px
     }
 
-    .art-stat strong {
-        font-size: 17px
+    .welcome-summary span {
+        font-size: 9px
+    }
+
+    .welcome-summary small {
+        font-size: 8px
     }
 }
 @media(max-width:660px) {
-
-    .art-stat span {
-        font-size: 7px
-    }
-
     .metric-grid {
         grid-template-columns: 1fr 1fr;
         gap: 9px

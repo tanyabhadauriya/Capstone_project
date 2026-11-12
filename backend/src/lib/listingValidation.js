@@ -1,4 +1,4 @@
-const { httpError } = require("../middleware/errors.js");
+const { httpError } = require("../lib/httpError.js");
 function parseDate(value, label = "Availability time") {
   const date = new Date(value);
   if (!value || Number.isNaN(date.getTime())) {

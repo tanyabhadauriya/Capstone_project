@@ -1,19 +1,20 @@
 require("./env.js");
 const express = require("express");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 const authRoutes = require("./routes/auth.js");
 const listingRoutes = require("./routes/listings.js");
 const requestRoutes = require("./routes/requests.js");
 const communityRoutes = require("./routes/community.js");
 const uploadRoutes = require("./routes/uploads.js");
-const { errorHandler, notFound } = require("./middleware/errors.js");
 const app = express();
 const origins = (process.env.CLIENT_ORIGIN || "http://localhost:5173").split(",").map((origin) => origin.trim()).filter(Boolean);
 
 app.disable("x-powered-by");
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(cors({ origin: origins, credentials: false }));
+app.use(cors({ origin: origins, credentials: true }));
+app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use((req, res, next) => { req.body ||= {}; next(); });
 
@@ -23,7 +24,6 @@ app.use("/api/listings", listingRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api", communityRoutes);
 app.use("/api/uploads", uploadRoutes);
-app.use(notFound);
-app.use(errorHandler);
+app.use((req, res) => res.status(404).json({ message: "API route not found." }));
 
 module.exports = app;

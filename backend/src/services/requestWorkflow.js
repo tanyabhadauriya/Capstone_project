@@ -1,7 +1,7 @@
 const { FoodRequest } = require("../models/FoodRequest.js");
 const { Listing } = require("../models/Listing.js");
 const { Message } = require("../models/Message.js");
-const { httpError } = require("../middleware/errors.js");
+const { httpError } = require("../lib/httpError.js");
 async function reserveListingQuantity(listing, request) {
   const reservation = await Listing.findOneAndUpdate(
     {

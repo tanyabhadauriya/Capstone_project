@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Compass, Heart, Leaf, MapPin, Search, Sparkles, Utensils, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Heart, Leaf, MapPin, Sparkles, Utensils, X } from "lucide-react";
 import { FoodCard } from "./FoodComponents.jsx";
 import { ImpactStat } from "./Dashboard.jsx";
 
@@ -183,15 +183,6 @@ export function DiscoveryPage({
                   <option value="48">Within 48 hours</option>
                 </select>
               </div>
-              <label className="search-box">
-                <Search size={17} />
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search food or location..."
-                />
-                <kbd>⌘ K</kbd>
-              </label>
             </div>
             {error && (
               <div className="error-banner">

@@ -2,7 +2,8 @@ const jwt = require("jsonwebtoken");
 const { User } = require("../models/User.js");
 async function authenticate(req, res, next) {
   try {
-    const token = (req.get("authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
+    const bearerToken = (req.get("authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
+    const token = bearerToken || req.cookies?.foodshare_token;
     if (!token) return res.status(401).json({ message: "Please sign in to continue." });
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(payload.sub);

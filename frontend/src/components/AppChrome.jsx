@@ -1,13 +1,10 @@
-import { ArrowRight, Bell, ChevronDown, Leaf, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Leaf, Menu, X } from "lucide-react";
 import { initials } from "../utils.js";
 import { Sidebar } from "./Navigation.jsx";
 
 export function AppChrome({
   page,
   user,
-  messages,
-  search,
-  setSearch,
   mobileNav,
   setMobileNav,
   activeRequests,
@@ -33,32 +30,8 @@ export function AppChrome({
             food<span className="brand-light">share</span>
           </span>
         </a>
-        <label className="global-search">
-          <Search size={16} />
-          <input
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage("discover");
-            }}
-            placeholder="Search food, location or category..."
-          />
-          <kbd>⌘ K</kbd>
-        </label>
         <div className="top-actions">
           {user && (
-            <button
-              className="icon-action"
-              aria-label="Messages"
-              onClick={() => selectPage("messages")}
-            >
-              <Bell size={18} />
-              {messages.some((message) => !message.read) && (
-                <span className="notification-dot" />
-              )}
-            </button>
-          )}
-          {user ? (
             <button
               className="avatar-button"
               title={user.name}
@@ -71,22 +44,19 @@ export function AppChrome({
               </span>
               <ChevronDown size={15} />
             </button>
-          ) : (
-            <>
-              <button
-                className="button button-quiet login-link"
-                onClick={() => setModal("login")}
-              >
-                Log in
-              </button>
-              <button
-                className="button button-primary"
-                onClick={() => setModal("register")}
-              >
-                Join FoodShare <ArrowRight size={15} />
-              </button>
-            </>
           )}
+          <button
+            className="button button-quiet login-link"
+            onClick={() => setModal("login")}
+          >
+            Log in
+          </button>
+          <button
+            className="button button-primary"
+            onClick={() => setModal("register")}
+          >
+            Join FoodShare <ArrowRight size={15} />
+          </button>
           <button
             className="mobile-toggle"
             aria-label="Open navigation"
@@ -102,7 +72,6 @@ export function AppChrome({
         user={user}
         open={mobileNav}
         activeRequests={activeRequests.length}
-        unread={messages.filter((message) => !message.read).length}
         onSelect={selectPage}
       />
       {mobileNav && (

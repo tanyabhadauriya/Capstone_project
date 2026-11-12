@@ -1,4 +1,3 @@
-require("express-async-errors");
 require("./env.js");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
@@ -31,7 +30,7 @@ async function start() {
   await mongoose.connect(process.env.MONGODB_URI);
   console.log("Connected to MongoDB.");
   await ensureAdmin();
-  const port = Number(process.env.PORT) || 4000;
+  const port = Number(process.env.PORT) || 3000;
   app.listen(port, () => console.log(`FoodShare API listening on http://localhost:${port}`));
 }
 

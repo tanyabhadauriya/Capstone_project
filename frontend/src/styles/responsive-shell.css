@@ -1,3 +1,6 @@
+.hero,
+.content-section,
+.dashboard-page,
 .footer {
     width: calc(100% - 220px);
     max-width: none;
@@ -22,6 +25,9 @@
     padding-right: clamp(24px, 4vw, 65px)
 }
 
+.hero,
+.content-section,
+.dashboard-page,
 .footer {
     padding-left: clamp(24px, 4vw, 65px);
     padding-right: clamp(24px, 4vw, 65px)

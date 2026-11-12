@@ -8,7 +8,7 @@ export async function apiRequest(path, options = {}, token) {
     ...options.headers,
   };
   const url = API_BASE ? `${API_BASE.replace(/\/$/, "")}${path}` : path;
-  const response = await fetch(url, { ...options, headers });
+  const response = await fetch(url, { ...options, headers, credentials: "include" });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data.message || "Something went wrong.");
