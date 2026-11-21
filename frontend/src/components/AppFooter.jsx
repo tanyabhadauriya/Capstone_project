@@ -1,4 +1,5 @@
-import { Check, Leaf, X } from "lucide-react";
+import { Check, X } from "lucide-react";
+import { FoodShareLogo } from "./FoodShareLogo.jsx";
 
 export function AppFooter({
   notice,
@@ -16,12 +17,7 @@ export function AppFooter({
             setPage("discover");
           }}
         >
-          <span className="brand-mark">
-            <Leaf size={18} />
-          </span>
-          <span>
-            food<span className="brand-light">share</span>
-          </span>
+          <FoodShareLogo />
         </a>
         <p>Good food deserves a second home.</p>
         <span className="footer-copy">

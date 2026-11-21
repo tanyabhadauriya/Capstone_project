@@ -46,7 +46,7 @@
 
     .topbar > .brand {
         flex: 0 0 auto;
-        font-size: 19px;
+        font-size: 21px;
     }
 
     .top-actions {
@@ -156,12 +156,12 @@
 
     .topbar > .brand {
         gap: 6px;
-        font-size: 17px;
+        font-size: 20px;
     }
 
     .topbar .brand-mark {
-        width: 25px;
-        height: 25px;
+        width: 32px;
+        height: 32px;
     }
 
     .top-actions > .button {

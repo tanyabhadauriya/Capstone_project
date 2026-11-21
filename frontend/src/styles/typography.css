@@ -18,7 +18,10 @@ body {
 }
 
 .topbar .brand {
-    font-size: 24px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
 }
 
 .sidebar-user strong {
@@ -261,7 +264,7 @@ body {
     }
 
     .topbar .brand {
-        font-size: 21px;
+        font-size: 23px;
     }
 
     .sidebar-link {

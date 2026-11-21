@@ -1,6 +1,7 @@
-import { ArrowRight, ChevronDown, Leaf, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { initials } from "../utils.js";
 import { Sidebar } from "./Navigation.jsx";
+import { FoodShareLogo } from "./FoodShareLogo.jsx";
 
 export function AppChrome({
   page,
@@ -23,12 +24,7 @@ export function AppChrome({
             setPage("discover");
           }}
         >
-          <span className="brand-mark">
-            <Leaf size={21} strokeWidth={2.4} />
-          </span>
-          <span>
-            food<span className="brand-light">share</span>
-          </span>
+          <FoodShareLogo />
         </a>
         <div className="top-actions">
           {user && (
