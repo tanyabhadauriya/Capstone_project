@@ -11,7 +11,12 @@ export function WorkspaceDashboard({ user, stats, adminOverview, requests, selec
         <div className="welcome-copy">
           <span className="welcome-pill">YOUR FOODSHARE OVERVIEW</span>
           <h2>Your community,<span>at a glance.</span></h2>
-          <p>Here’s what people are sharing and picking up.</p>
+          <p className="welcome-description">
+            <span>FoodShare is a food redistribution platform.</span>
+            <span>It connects surplus food providers with people in need.</span>
+            <span>It helps reduce food waste and environmental pollution.</span>
+
+          </p>
         </div>
         <div className="welcome-art" aria-hidden="true">
           <img

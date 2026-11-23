@@ -13,7 +13,6 @@ export function ListingDetails({
   busy,
   onEdit,
   onDelete,
-  onMap,
 }) {
   const [quantity, setQuantity] = useState(1);
   const [pickupTime, setPickupTime] = useState("");
@@ -54,10 +53,6 @@ export function ListingDetails({
             {units(listing.availableQuantity)} left
           </span>
         </div>
-        <p className="details-description">
-          {listing.description ||
-            "A fresh community share. Get in touch by sending a request to coordinate a pickup."}
-        </p>
         <div className="provider-detail">
           <span className="provider-avatar">
             {initials(listing.provider?.name)}
@@ -66,9 +61,6 @@ export function ListingDetails({
             <small>Shared by</small>
             <strong>{listing.provider?.name || "Community provider"}</strong>
           </span>
-          <button className="text-button" onClick={onMap}>
-            <MapPin size={14} /> View map
-          </button>
         </div>
         {canManage && error && <div className="form-error">{error}</div>}
         {canManage && (
@@ -155,14 +147,12 @@ export function ListingDetails({
               {busy ? "Sending…" : "Send request"} <ArrowRight size={16} />
             </button>
           </form>
-        ) : (
+        ) : user?.role === "admin" ? (
           <div className="provider-note">
             <ShieldCheck size={17} />
-            {user?.role === "provider"
-              ? "Sign in as a receiver to request a pickup."
-              : "Admin accounts can oversee platform activity."}
+            Admin accounts can oversee platform activity.
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

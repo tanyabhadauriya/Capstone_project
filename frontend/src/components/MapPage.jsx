@@ -34,8 +34,8 @@ export function MapPage({ listings, selectedId, onSelect, onOpen }) {
   const available = listings.filter(
     (item) => item.status === "available" && Number(item.availableQuantity) > 0,
   );
-  const selected =
-    available.find((item) => item._id === selectedId) || available[0];
+  const explicitlySelected = available.find((item) => item._id === selectedId);
+  const selected = explicitlySelected || available[0];
   const lat = Number(selected?.latitude) || 28.367;
   const lon = Number(selected?.longitude) || 77.315;
   // Multiple listings can share the form's starter coordinates. Spread
@@ -68,15 +68,39 @@ export function MapPage({ listings, selectedId, onSelect, onOpen }) {
     });
   });
   const selectedPoint = adjustedCoordinates.get(selected?._id) || { lat, lon };
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${selectedPoint.lon - 0.018}%2C${selectedPoint.lat - 0.014}%2C${selectedPoint.lon + 0.018}%2C${selectedPoint.lat + 0.014}&layer=mapnik`;
+  const allPoints = [...adjustedCoordinates.values()];
+  const allBounds = allPoints.length
+    ? {
+        west: Math.min(...allPoints.map((point) => point.lon)),
+        south: Math.min(...allPoints.map((point) => point.lat)),
+        east: Math.max(...allPoints.map((point) => point.lon)),
+        north: Math.max(...allPoints.map((point) => point.lat)),
+      }
+    : { west: lon, south: lat, east: lon, north: lat };
+  const allLonPadding = Math.max((allBounds.east - allBounds.west) * 0.15, 0.006);
+  const allLatPadding = Math.max((allBounds.north - allBounds.south) * 0.15, 0.006);
+  const mapBounds = explicitlySelected
+    ? {
+        west: selectedPoint.lon - 0.018,
+        south: selectedPoint.lat - 0.014,
+        east: selectedPoint.lon + 0.018,
+        north: selectedPoint.lat + 0.014,
+      }
+    : {
+        west: allBounds.west - allLonPadding,
+        south: allBounds.south - allLatPadding,
+        east: allBounds.east + allLonPadding,
+        north: allBounds.north + allLatPadding,
+      };
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${mapBounds.west}%2C${mapBounds.south}%2C${mapBounds.east}%2C${mapBounds.north}&layer=mapnik`;
   const place = (item) => {
     const coordinates = adjustedCoordinates.get(item._id) || {
       lat: 28.367,
       lon: 77.315,
     };
     return {
-      left: 50 + ((coordinates.lon - selectedPoint.lon) / 0.036) * 100,
-      top: 50 - ((coordinates.lat - selectedPoint.lat) / 0.028) * 100,
+      left: ((coordinates.lon - mapBounds.west) / (mapBounds.east - mapBounds.west)) * 100,
+      top: ((mapBounds.north - coordinates.lat) / (mapBounds.north - mapBounds.south)) * 100,
     };
   };
   const colors = [
@@ -93,7 +117,6 @@ export function MapPage({ listings, selectedId, onSelect, onOpen }) {
       <section className="map-list-panel">
         <div className="subsection-heading">
           <div>
-            <h2>Food near your community</h2>
             <p>Select a listing to preview its pickup point.</p>
           </div>
           <span className="map-result-count">{available.length}</span>

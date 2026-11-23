@@ -73,7 +73,8 @@
     color: #688599
 }
 
-.status-label-rejected {
+.status-label-rejected,
+.status-label-cancelled {
     background: #f9eeeb;
     color: #a87167
 }

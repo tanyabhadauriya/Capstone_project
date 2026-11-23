@@ -3,6 +3,9 @@
     min-height: 444px;
     margin: auto;
     padding: 55px 26px 50px;
+    border: 1px solid #e4e9dc;
+    border-radius: 14px;
+    background: #f1f4e9;
     display: grid;
     grid-template-columns: 1.03fr .97fr;
     align-items: center;

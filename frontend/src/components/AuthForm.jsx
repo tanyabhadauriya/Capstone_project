@@ -24,11 +24,9 @@ export function AuthForm({ mode, setMode, onSubmit, error, busy }) {
         GOOD FOOD, GOOD PEOPLE
       </div>
       <h2>{mode === "login" ? "Welcome back." : "Come on in."}</h2>
-      <p className="form-intro">
-        {mode === "login"
-          ? "Let’s keep good things moving."
-          : "Join a community that shares a little more."}
-      </p>
+      {mode !== "login" && (
+        <p className="form-intro">Join a community that shares a little more.</p>
+      )}
       {mode === "register" && (
         <>
           <label className="field-label">

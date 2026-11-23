@@ -70,7 +70,12 @@ export function AppRoutes({
         createListing={createListing}
         signOut={signOut}
       />
-      <AppFooter notice={notice} setNotice={setNotice} setPage={setPage} />
+      <AppFooter
+        notice={notice}
+        setNotice={setNotice}
+        setPage={setPage}
+        page={page}
+      />
       <AppModal
         modal={modal}
         setModal={setModal}
@@ -78,7 +83,6 @@ export function AppRoutes({
         setError={setError}
         user={user}
         selected={selected}
-        setSelectedMapId={setSelectedMapId}
         setPage={setPage}
         setNotice={setNotice}
         signOut={signOut}

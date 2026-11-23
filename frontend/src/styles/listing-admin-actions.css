@@ -1,9 +1,9 @@
 .page-form-card {
     max-width: 700px;
     padding: 22px;
-    border: 1px solid #e8ebe5;
+    border: 1px solid #e4e9dc;
     border-radius: 14px;
-    background: #fff
+    background: #f1f4e9
 }
 
 .listing-manage-actions {
@@ -20,12 +20,30 @@
 }
 
 .button-danger {
-    background: #f8efec;
-    color: #a66e62
+    border-color: #c94545;
+    background: #c94545;
+    color: #fff
 }
 
 .button-danger:hover {
-    background: #f3e3de
+    border-color: #ad3434;
+    background: #ad3434;
+    color: #fff
+}
+
+.request-delete,
+.message-delete {
+    border: 1px solid #c94545;
+    border-radius: 7px;
+    background: #c94545;
+    color: #fff;
+}
+
+.request-delete:hover,
+.message-delete:hover {
+    border-color: #ad3434;
+    background: #ad3434;
+    color: #fff;
 }
 
 .admin-request-row {

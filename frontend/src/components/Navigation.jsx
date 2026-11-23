@@ -11,7 +11,6 @@ import {
   Heart,
   Home,
   Inbox,
-  Leaf,
   List,
   LogOut,
   Map,
@@ -84,15 +83,6 @@ export function Sidebar({ page, user, open, activeRequests, onSelect }) {
             ))}
         </nav>
       ))}
-      <div className="sidebar-promise">
-        <span>
-          <Leaf size={15} />
-        </span>
-        <p>
-          Good food deserves
-          <br />a second home.
-        </p>
-      </div>
     </aside>
   );
 }

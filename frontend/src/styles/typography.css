@@ -136,11 +136,24 @@ body {
 }
 
 .metric-label {
-    font-size: 13px;
+    color: #3e6247;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .015em;
 }
 
 .metric-card small {
-    font-size: 12px;
+    font-size: 13px;
+}
+
+@media (max-width: 660px) {
+    .metric-label {
+        font-size: 15px;
+    }
+
+    .metric-card small {
+        font-size: 11px;
+    }
 }
 
 /* Quick Actions and Recent Activity intentionally use different heading faces. */
@@ -204,11 +217,20 @@ body {
 
 .request-card p,
 .request-note {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .status-label {
-    font-size: 11px;
+    font-size: 12px;
+}
+
+.request-title {
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1.35;
 }
 
 .message-title-row h3 {
@@ -340,7 +362,16 @@ body {
     }
 
     .request-title {
-        font-size: 14px;
+        font-size: 16px;
+    }
+
+    .request-card p,
+    .request-note {
+        font-size: 13px;
+    }
+
+    .status-label {
+        font-size: 11px;
     }
 
     .message-title-row h3 {

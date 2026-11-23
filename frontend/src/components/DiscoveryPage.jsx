@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Heart, Leaf, MapPin, Utensils, X } from "lucide-react";
+import { ArrowRight, Compass, Heart, Leaf, Utensils, X } from "lucide-react";
 import { FoodCard } from "./FoodComponents.jsx";
 
 export function DiscoveryPage({
@@ -60,10 +60,6 @@ export function DiscoveryPage({
                 <h2>
                   Find your next <span>good thing.</span>
                 </h2>
-                <p>Fresh finds from people in your community.</p>
-              </div>
-              <div className="nearby-tag">
-                <MapPin size={15} /> Community picks
               </div>
             </div>
             <div className="discovery-tools">

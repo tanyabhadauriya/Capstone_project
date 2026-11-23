@@ -52,9 +52,6 @@ export function ListingForm({ onSubmit, error, busy, initial }) {
         PASS THE GOOD ALONG
       </div>
       <h2>{initial ? "Edit your listing." : "Share surplus food."}</h2>
-      <p className="form-intro">
-        Add the food, pickup details, and map location for your neighbors.
-      </p>
       <label className="field-label">
         What are you sharing?
         <input
@@ -181,11 +178,10 @@ export function ListingForm({ onSubmit, error, busy, initial }) {
         {image && <img src={image} alt="Food preview" />}
       </label>
       <label className="field-label">
-        Or paste an image URL <span className="optional">(optional)</span>
-        <small className="image-url-note">When you save, this image is copied to ImageKit.</small>
         <input
           name="imageUrl"
           type="url"
+          aria-label="Food image URL (optional)"
           value={image.startsWith("blob:") ? "" : image}
           onChange={(e) => setImage(e.target.value)}
           placeholder="https://example.com/your-food-photo.jpg"

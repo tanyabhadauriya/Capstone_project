@@ -48,9 +48,9 @@
     left: 50%;
     bottom: 46px;
     transform: translateX(-50%);
-    min-width: 155px;
-    max-width: 210px;
-    padding: 9px 11px;
+    min-width: 205px;
+    max-width: 260px;
+    padding: 12px 14px;
     border: 1px solid #e8ebe5;
     border-radius: 9px;
     background: #fff;
@@ -88,11 +88,11 @@
 }
 
 .map-marker-popup strong {
-    font-size: 10px
+    font-size: 13px
 }
 
 .map-marker-popup small {
-    font-size: 8px;
+    font-size: 11px;
     color: #89948b;
     margin-top: 4px
 }
@@ -116,11 +116,16 @@
     height: 100%;
     border: 0;
     z-index: 0;
-    pointer-events: none
+    pointer-events: auto
 }
 
 .map-world {
-    z-index: 1
+    z-index: 1;
+    pointer-events: none
+}
+
+.map-marker {
+    pointer-events: auto
 }
 
 .map-canvas {

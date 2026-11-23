@@ -39,11 +39,6 @@ export function WorkspacePage({
         <div>
           <div className="eyebrow section-eyebrow">YOUR FOODSHARE SPACE</div>
           <h1>{pageTitle}<span>.</span></h1>
-          <p>
-            {user
-              ? `Good to see you, ${user.name.split(" ")[0]}. Here’s what’s happening in your community.`
-              : "Sign in to see your community activity."}
-          </p>
         </div>
         {page === "my-food" && (
           <button className="button button-primary" onClick={() => selectPage("add")}>

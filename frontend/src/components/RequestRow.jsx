@@ -28,14 +28,6 @@ export function RequestRow({ item, user, onStatus, onDelete, busy }) {
       </div>
       <div className="request-actions">
         {canRespondToPendingRequest && (
-          <>
-            <button
-              className="button button-outline small-button"
-              disabled={busy}
-              onClick={() => onStatus("rejected")}
-            >
-              Decline
-            </button>
             <button
               className="button button-primary small-button"
               disabled={busy}
@@ -43,7 +35,6 @@ export function RequestRow({ item, user, onStatus, onDelete, busy }) {
             >
               <Check size={14} /> Accept
             </button>
-          </>
         )}
         {canMarkCollected && (
           <button

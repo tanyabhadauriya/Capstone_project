@@ -151,17 +151,17 @@
     }
 
     .collection-step>span {
-        height: 21px;
-        width: 21px;
-        font-size: 8px
+        height: 25px;
+        width: 25px;
+        font-size: 11px
     }
 
     .collection-step strong {
-        font-size: 8px
+        font-size: 12px
     }
 
     .collection-step small {
-        font-size: 7px
+        font-size: 10px
     }
 
     .collection-intro>svg {

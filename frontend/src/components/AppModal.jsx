@@ -9,7 +9,6 @@ export function AppModal({
   setError,
   user,
   selected,
-  setSelectedMapId,
   setPage,
   setNotice,
   signOut,
@@ -130,11 +129,6 @@ export function AppModal({
                     setNotice("Listing removed.");
                   })
                 }
-                onMap={() => {
-                  setSelectedMapId(selected._id);
-                  setModal(null);
-                  setPage("map");
-                }}
               />
             )}
             {modal === "profile" && (

@@ -109,11 +109,11 @@
     }
 
     .metric-label {
-        font-size: 9px
+        font-size: 12px
     }
 
     .metric-card small {
-        font-size: 8px
+        font-size: 10px
     }
 
     .request-card {

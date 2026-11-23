@@ -4,6 +4,7 @@ const statusLabels = {
   rejected: "Request declined",
   collected: "Collected",
   completed: "Completed",
+  cancelled: "Cancelled",
 };
 
 export function StatusBadge({ status }) {

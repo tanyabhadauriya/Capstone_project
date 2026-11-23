@@ -5,6 +5,7 @@ export function AppFooter({
   notice,
   setNotice,
   setPage,
+  page,
 }) {
   return (
     <>
@@ -19,7 +20,7 @@ export function AppFooter({
         >
           <FoodShareLogo />
         </a>
-        <p>Good food deserves a second home.</p>
+        {page !== "dashboard" && <p>Good food deserves a second home.</p>}
         <span className="footer-copy">
           Made with care for the communities we share.
         </span>

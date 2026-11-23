@@ -224,6 +224,28 @@
     object-fit: cover;
 }
 
+.hero {
+    width: calc(100% - 220px - clamp(24px, 4vw, 65px) - clamp(24px, 4vw, 65px));
+    margin: 54px clamp(24px, 4vw, 65px) 17px calc(220px + clamp(24px, 4vw, 65px));
+    padding: 27px 34px;
+}
+
+@media (max-width: 900px) and (min-width: 661px) {
+    .hero {
+        width: calc(100% - 195px - 46px);
+        margin: 54px 23px 17px 218px;
+        padding: 27px 34px;
+    }
+}
+
+@media (max-width: 660px) {
+    .hero {
+        width: calc(100% - 34px);
+        margin: 33px 17px 17px;
+        padding: 20px 18px;
+    }
+}
+
 .welcome-card:hover .welcome-art {
     transform: translateY(-2px);
 }
@@ -276,4 +298,16 @@
         width: 100%;
         height: 220px;
     }
+}
+
+.welcome-copy .welcome-description {
+    margin: 10px 0 0;
+    color: #596a5c;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+.welcome-copy .welcome-description span {
+    display: block;
 }

@@ -11,7 +11,12 @@ const requestPopulate = [
 
 async function getRequests(req, res) {
   try {
-    const filter = { deletedBy: { $ne: req.user._id } };
+    const filter = {
+      $or: [
+        { deletedBy: { $ne: req.user._id } },
+        { status: { $in: ["pending", "accepted", "collected"] } },
+      ],
+    };
     if (req.user.role === "receiver") filter.receiver = req.user._id;
     if (req.user.role === "provider") {
       const ownedListings = await Listing.find({ provider: req.user._id }).distinct("_id");
@@ -64,7 +69,7 @@ async function createRequest(req, res) {
 async function deleteRequest(req, res) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: "Request not found." });
-    const filter = { _id: req.params.id, deletedBy: { $ne: req.user._id } };
+    const filter = { _id: req.params.id };
     if (req.user.role === "receiver") {
       filter.receiver = req.user._id;
     } else if (req.user.role === "provider") {
@@ -73,12 +78,17 @@ async function deleteRequest(req, res) {
     } else if (req.user.role !== "admin") {
       return res.status(403).json({ message: "You do not have permission to do that." });
     }
-    const request = await FoodRequest.findOneAndUpdate(
-      filter,
-      { $addToSet: { deletedBy: req.user._id } },
-      { new: true },
-    );
+    const request = await FoodRequest.findOne(filter);
     if (!request) return res.status(404).json({ message: "Request not found." });
+
+    if (["pending", "accepted", "collected"].includes(request.status)) {
+      return res.status(409).json({ message: "Complete this pickup before deleting the request." });
+    }
+
+    await FoodRequest.updateOne(
+      { _id: request._id },
+      { $addToSet: { deletedBy: req.user._id } },
+    );
     return res.json({ message: "Request removed from your list." });
   } catch (error) {
     console.error(error);

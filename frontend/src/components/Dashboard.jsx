@@ -1,41 +1,7 @@
-import {
-  ArrowDownRight,
-  ArrowRight,
-  Bell,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Clock3,
-  Compass,
-  Heart,
-  Home,
-  Inbox,
-  Leaf,
-  List,
-  LogOut,
-  Map,
-  MapPin,
-  Menu,
-  MessageCircle,
-  PackageCheck,
-  Plus,
-  Search,
-  Settings,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-  Users,
-  Utensils,
-  X,
-} from "lucide-react";
-import { dateText, initials } from "../utils.js";
+import { ArrowRight, MapPin, Plus, Search } from "lucide-react";
+import { dateText } from "../utils.js";
 
-export function DashboardActivity({
-  requests,
-  onBrowse,
-  onAdd,
-  onMap,
-}) {
+export function DashboardActivity({ requests, onBrowse, onAdd, onMap }) {
   const recent = [...requests]
     .sort(
       (a, b) =>
@@ -94,9 +60,6 @@ export function DashboardActivity({
           {recent.length ? (
             recent.map((item) => (
               <div className="activity-item" key={item._id}>
-                <span className={`activity-mark activity-${item.status}`}>
-                  <ActivityIcon status={item.status} />
-                </span>
                 <span>
                   <strong>{activityLabel(item.status)}</strong>
                   <small>
@@ -114,17 +77,6 @@ export function DashboardActivity({
         </section>
       </div>
     </section>
-  );
-}
-function ActivityIcon({ status }) {
-  return status === "completed" ? (
-    <CheckCircle2 size={15} />
-  ) : status === "collected" ? (
-    <Truck size={15} />
-  ) : status === "accepted" ? (
-    <Check size={15} />
-  ) : (
-    <Inbox size={15} />
   );
 }
 function activityLabel(status) {
