@@ -45,6 +45,19 @@ Import `postman/FoodShare.postman_collection.json` and `postman/FoodShare.postma
 
 Route list and permission rules: [`docs/api-contract.md`](docs/api-contract.md).
 
+## Deploy both services together on Vercel
+
+This repository includes a root `vercel.json` for Vercel Services. In the Vercel project settings, set the framework preset to **Services** and deploy from the repository root. Vercel routes `/api/...` requests to the Express backend and all other paths to the Vite frontend. The frontend should keep `VITE_API_URL` blank so it calls the same deployment origin.
+
+Add these environment variables in Vercel Project Settings before deploying:
+
+- `MONGODB_URI`: the MongoDB Atlas connection string.
+- `JWT_SECRET`: a private random string at least 32 characters long.
+- `IMAGEKIT_PRIVATE_KEY`: optional until image uploads are needed.
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD`: optional; set both to provision an admin account. The password must be at least 12 characters. `ADMIN_NAME` is optional.
+
+The frontend reaches the backend through the public `/api` rewrite, so no service binding is needed. Configure MongoDB Atlas network access so the Vercel backend can connect. Do not prefix backend secrets with `VITE_`.
+
 ## Configuration and safety
 
 - Keep real values in the root `.env`; it is ignored by Git. Never put database credentials or the JWT secret in React/Vite environment variables.

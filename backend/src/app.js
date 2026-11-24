@@ -1,4 +1,5 @@
 require("./env.js");
+const { ensureRuntime } = require("./runtime.js");
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
@@ -17,6 +18,9 @@ app.use(cors({ origin: origins, credentials: true }));
 app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use((req, res, next) => { req.body ||= {}; next(); });
+app.use((req, res, next) => {
+  ensureRuntime().then(() => next()).catch(next);
+});
 
 app.get("/api/health", (req, res) => res.json({ status: "ok", service: "foodshare-api" }));
 app.use("/api/auth", authRoutes);
